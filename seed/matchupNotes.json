@@ -1,0 +1,30 @@
+[
+  {
+    "myChampion": "",
+    "mySupport": "",
+    "enemyAdc": "Draven",
+    "enemySupport": "",
+    "levelOneTwo": "Example note. Draven wins most early trades; give up axe zones rather than trade into them.",
+    "allInWindows": "",
+    "dangerAbilities": "Spinning Axe autos, E (Stand Aside) to stop your all-in",
+    "recallTiming": "",
+    "waveGoal": "Let the wave push to you and farm under tower until your first item.",
+    "difficulty": 4,
+    "status": "draft",
+    "id": "note-vs-draven"
+  },
+  {
+    "myChampion": "",
+    "mySupport": "Nautilus",
+    "enemyAdc": "Draven",
+    "enemySupport": "Thresh",
+    "levelOneTwo": "",
+    "allInWindows": "Example note. When Thresh misses hook or uses Flay, Nautilus can go in.",
+    "dangerAbilities": "Thresh hook into Draven follow-up",
+    "recallTiming": "",
+    "waveGoal": "",
+    "difficulty": 3,
+    "status": "draft",
+    "id": "note-naut-vs-draven-thresh"
+  }
+]

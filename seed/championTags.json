@@ -1,0 +1,254 @@
+[
+  {
+    "id": "tag-001",
+    "champion": "Neeko",
+    "tags": ["engage", "heavy_cc", "burst"],
+    "notes": ""
+  },
+  {
+    "id": "tag-002",
+    "champion": "Seraphine",
+    "tags": ["poke", "heavy_cc", "healing"],
+    "notes": ""
+  },
+  {
+    "id": "tag-003",
+    "champion": "Lulu",
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "id": "tag-004",
+    "champion": "Senna",
+    "tags": ["poke", "healing"],
+    "notes": ""
+  },
+  {
+    "id": "tag-005",
+    "champion": "Pyke",
+    "tags": ["assassin", "engage", "heavy_cc", "burst"],
+    "notes": ""
+  },
+  {
+    "id": "tag-006",
+    "champion": "Nautilus",
+    "tags": ["tank", "engage", "heavy_cc"],
+    "notes": ""
+  },
+  {
+    "id": "tag-007",
+    "champion": "Janna",
+    "tags": ["heavy_cc"],
+    "notes": ""
+  },
+  {
+    "id": "tag-008",
+    "champion": "Thresh",
+    "tags": ["engage", "heavy_cc"],
+    "notes": ""
+  },
+  {
+    "id": "tag-009",
+    "champion": "Rakan",
+    "tags": ["engage", "heavy_cc"],
+    "notes": ""
+  },
+  {
+    "id": "tag-010",
+    "champion": "Nami",
+    "tags": ["poke", "heavy_cc", "healing"],
+    "notes": ""
+  },
+  {
+    "id": "tag-011",
+    "champion": "Xerath",
+    "tags": ["poke", "burst"],
+    "notes": ""
+  },
+  {
+    "id": "tag-012",
+    "champion": "Karma",
+    "tags": ["poke"],
+    "notes": ""
+  },
+  {
+    "id": "tag-013",
+    "champion": "Renata Glasc",
+    "tags": ["heavy_cc"],
+    "notes": ""
+  },
+  {
+    "id": "tag-014",
+    "champion": "Bard",
+    "tags": ["heavy_cc"],
+    "notes": ""
+  },
+  {
+    "id": "tag-015",
+    "champion": "Yuumi",
+    "tags": ["healing"],
+    "notes": ""
+  },
+  {
+    "id": "tag-016",
+    "champion": "Blitzcrank",
+    "tags": ["engage", "heavy_cc"],
+    "notes": ""
+  },
+  {
+    "id": "tag-017",
+    "champion": "Pantheon",
+    "tags": ["engage", "burst"],
+    "notes": ""
+  },
+  {
+    "id": "tag-018",
+    "champion": "Alistar",
+    "tags": ["tank", "engage", "heavy_cc"],
+    "notes": ""
+  },
+  {
+    "id": "tag-019",
+    "champion": "Leona",
+    "tags": ["tank", "engage", "heavy_cc"],
+    "notes": ""
+  },
+  {
+    "id": "tag-020",
+    "champion": "Rell",
+    "tags": ["tank", "engage", "heavy_cc"],
+    "notes": ""
+  },
+  {
+    "id": "tag-021",
+    "champion": "Taric",
+    "tags": ["tank", "heavy_cc", "healing"],
+    "notes": ""
+  },
+  {
+    "id": "tag-022",
+    "champion": "Zeri",
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "id": "tag-023",
+    "champion": "Caitlyn",
+    "tags": ["poke"],
+    "notes": ""
+  },
+  {
+    "id": "tag-024",
+    "champion": "Kai'Sa",
+    "tags": ["burst"],
+    "notes": ""
+  },
+  {
+    "id": "tag-025",
+    "champion": "Jinx",
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "id": "tag-026",
+    "champion": "Ashe",
+    "tags": ["heavy_cc"],
+    "notes": ""
+  },
+  {
+    "id": "tag-027",
+    "champion": "Xayah",
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "id": "tag-028",
+    "champion": "Ezreal",
+    "tags": ["poke"],
+    "notes": ""
+  },
+  {
+    "id": "tag-029",
+    "champion": "Ziggs",
+    "tags": ["poke", "burst"],
+    "notes": ""
+  },
+  {
+    "id": "tag-030",
+    "champion": "Miss Fortune",
+    "tags": ["poke", "burst"],
+    "notes": ""
+  },
+  {
+    "id": "tag-031",
+    "champion": "Aphelios",
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "id": "tag-032",
+    "champion": "Sivir",
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "id": "tag-033",
+    "champion": "Jhin",
+    "tags": ["poke", "burst"],
+    "notes": ""
+  },
+  {
+    "id": "tag-034",
+    "champion": "Corki",
+    "tags": ["poke"],
+    "notes": ""
+  },
+  {
+    "id": "tag-035",
+    "champion": "Yunara",
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "id": "tag-036",
+    "champion": "Vayne",
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "id": "tag-037",
+    "champion": "Kalista",
+    "tags": [],
+    "notes": ""
+  },
+  {
+    "id": "tag-038",
+    "champion": "Draven",
+    "tags": ["burst"],
+    "notes": ""
+  },
+  {
+    "id": "tag-039",
+    "champion": "Samira",
+    "tags": ["engage", "burst"],
+    "notes": ""
+  },
+  {
+    "id": "tag-040",
+    "champion": "Soraka",
+    "tags": ["healing"],
+    "notes": ""
+  },
+  {
+    "id": "tag-041",
+    "champion": "Zed",
+    "tags": ["assassin", "burst"],
+    "notes": ""
+  },
+  {
+    "id": "tag-042",
+    "champion": "Malphite",
+    "tags": ["tank", "engage", "heavy_cc"],
+    "notes": ""
+  }
+]

@@ -1,0 +1,89 @@
+import { z } from "zod";
+import { MANUAL_TAGS } from "./tags";
+
+/**
+ * Schemas for the tables you edit. Every table is a list of flat rows so it
+ * maps cleanly to a spreadsheet grid and to CSV. Champion and item names are
+ * stored as you type them and resolved against Data Dragon when displayed.
+ */
+
+/**
+ * Text cells may be blank, like in a spreadsheet: half-filled rows save fine
+ * and are simply skipped by the rule engine and note lookup until complete.
+ */
+const id = z
+  .string()
+  .min(1)
+  .default(() => crypto.randomUUID());
+const text = z.string().default("");
+const nameList = z.array(z.string().min(1)).default([]);
+
+export const championTagRowSchema = z.object({
+  id,
+  champion: text,
+  tags: z.array(z.enum(MANUAL_TAGS)).default([]),
+  notes: text,
+});
+
+export const itemSetSchema = z.object({
+  id,
+  name: text,
+  champion: text,
+  starter: nameList,
+  core: nameList,
+  situational: nameList,
+  notes: text,
+});
+
+export const buildRuleSchema = z.object({
+  id,
+  /** Champion this rule applies to. Empty means any champion. */
+  champion: text,
+  /** A condition in the rule language, e.g. `enemy.count(ranged) >= 3`. */
+  condition: text,
+  /** Name of the item set to show when the condition matches. */
+  itemSet: text,
+  priority: z.number().int().default(0),
+  enabled: z.boolean().default(true),
+});
+
+export const NOTE_KEY_FIELDS = ["myChampion", "mySupport", "enemyAdc", "enemySupport"] as const;
+export type NoteKeyField = (typeof NOTE_KEY_FIELDS)[number];
+
+export const matchupNoteSchema = z.object({
+  id,
+  /** Key fields: empty means "any", so a note with only enemyAdc set covers every lane vs that ADC. */
+  myChampion: text,
+  mySupport: text,
+  enemyAdc: text,
+  enemySupport: text,
+  levelOneTwo: text,
+  allInWindows: text,
+  dangerAbilities: text,
+  recallTiming: text,
+  waveGoal: text,
+  difficulty: z.number().int().min(1).max(5).nullable().default(null),
+  status: z.enum(["mine", "draft"]).default("mine"),
+});
+
+export type ChampionTagRow = z.infer<typeof championTagRowSchema>;
+export type ItemSet = z.infer<typeof itemSetSchema>;
+export type BuildRule = z.infer<typeof buildRuleSchema>;
+export type MatchupNote = z.infer<typeof matchupNoteSchema>;
+
+/** Registry of every editable table. Adding a table starts here. */
+export const TABLES = {
+  championTags: z.array(championTagRowSchema),
+  itemSets: z.array(itemSetSchema),
+  buildRules: z.array(buildRuleSchema),
+  matchupNotes: z.array(matchupNoteSchema),
+} as const;
+
+export type TableName = keyof typeof TABLES;
+export type TableRows = { [K in TableName]: z.infer<(typeof TABLES)[K]> };
+
+export const TABLE_NAMES = Object.keys(TABLES) as TableName[];
+
+export function isTableName(value: string): value is TableName {
+  return Object.hasOwn(TABLES, value);
+}

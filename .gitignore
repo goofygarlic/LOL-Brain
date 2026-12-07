@@ -1,0 +1,7 @@
+node_modules/
+dist/
+# Your personal tables and the Data Dragon cache live here; see README "Your data".
+data/
+.env
+*.log
+.DS_Store

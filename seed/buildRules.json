@@ -1,0 +1,26 @@
+[
+  {
+    "id": "rule-kaisa-default",
+    "champion": "Kai'Sa",
+    "condition": "always",
+    "itemSet": "Kai'Sa standard",
+    "priority": 0,
+    "enabled": true
+  },
+  {
+    "id": "rule-kaisa-vs-ranged",
+    "champion": "Kai'Sa",
+    "condition": "enemy.count(ranged) >= 3",
+    "itemSet": "Kai'Sa vs ranged",
+    "priority": 10,
+    "enabled": true
+  },
+  {
+    "id": "rule-anti-heal",
+    "champion": "",
+    "condition": "enemy.count(healing) >= 2",
+    "itemSet": "Anti-heal",
+    "priority": 5,
+    "enabled": true
+  }
+]

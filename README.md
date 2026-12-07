@@ -14,7 +14,7 @@ Everything it shows comes from tables you edit in a spreadsheet-style grid. Noth
 You need [Node.js](https://nodejs.org/) 22 or newer.
 
 ```powershell
-cd $HOME\Desktop\Projects\LOL-Brain
+cd LOL-Brain
 npm install
 npm run dev
 ```

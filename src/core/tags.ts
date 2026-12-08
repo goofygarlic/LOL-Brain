@@ -11,6 +11,7 @@ export const MANUAL_TAGS = [
   "poke",
   "engage",
   "healing",
+  "shielding",
   "burst",
 ] as const;
 
@@ -30,6 +31,7 @@ export const TAG_LABELS: Record<CompTag, string> = {
   poke: "Poke",
   engage: "Engage",
   healing: "Healing",
+  shielding: "Shielding",
   burst: "Burst damage",
   ranged: "Ranged",
   melee: "Melee",

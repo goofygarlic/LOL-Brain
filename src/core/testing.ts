@@ -25,7 +25,7 @@ export const TEST_TAGS: { champion: string; tags: ManualTag[] }[] = [
   { champion: "Leona", tags: ["tank", "engage", "heavy_cc"] },
   { champion: "Zed", tags: ["assassin", "burst"] },
   { champion: "Xerath", tags: ["poke", "burst"] },
-  { champion: "Karma", tags: ["poke"] },
+  { champion: "Karma", tags: ["poke", "shielding"] },
   { champion: "Soraka", tags: ["healing"] },
 ];
 

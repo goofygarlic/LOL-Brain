@@ -87,6 +87,7 @@ describe("evaluateCondition", () => {
     ["enemy.count(assassin) >= 1", true],
     ["enemy.count(heavy_cc) != 0", true],
     ["enemy.count(tank) < 1", false],
+    ["ally.count(shielding) == 0", true],
     ["enemy.has(Malphite)", true],
     ["enemy.has(malphite)", true],
     ["enemy.has(Leona)", false],

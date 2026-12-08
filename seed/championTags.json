@@ -290,13 +290,13 @@
   {
     "id": "tag-049",
     "champion": "Ivern",
-    "tags": [],
+    "tags": ["shielding"],
     "notes": ""
   },
   {
     "id": "tag-050",
     "champion": "Janna",
-    "tags": ["heavy_cc"],
+    "tags": ["heavy_cc", "shielding"],
     "notes": ""
   },
   {
@@ -350,7 +350,7 @@
   {
     "id": "tag-059",
     "champion": "Karma",
-    "tags": ["poke"],
+    "tags": ["poke", "shielding"],
     "notes": ""
   },
   {
@@ -458,13 +458,13 @@
   {
     "id": "tag-077",
     "champion": "Lulu",
-    "tags": [],
+    "tags": ["shielding"],
     "notes": ""
   },
   {
     "id": "tag-078",
     "champion": "Lux",
-    "tags": ["heavy_cc", "poke", "burst"],
+    "tags": ["heavy_cc", "poke", "shielding", "burst"],
     "notes": ""
   },
   {
@@ -500,7 +500,7 @@
   {
     "id": "tag-084",
     "champion": "Milio",
-    "tags": ["healing"],
+    "tags": ["healing", "shielding"],
     "notes": ""
   },
   {
@@ -518,7 +518,7 @@
   {
     "id": "tag-087",
     "champion": "Morgana",
-    "tags": ["heavy_cc"],
+    "tags": ["heavy_cc", "shielding"],
     "notes": ""
   },
   {
@@ -584,7 +584,7 @@
   {
     "id": "tag-098",
     "champion": "Orianna",
-    "tags": ["heavy_cc", "poke"],
+    "tags": ["heavy_cc", "poke", "shielding"],
     "notes": ""
   },
   {
@@ -626,7 +626,7 @@
   {
     "id": "tag-105",
     "champion": "Rakan",
-    "tags": ["heavy_cc", "engage"],
+    "tags": ["heavy_cc", "engage", "shielding"],
     "notes": ""
   },
   {
@@ -650,7 +650,7 @@
   {
     "id": "tag-109",
     "champion": "Renata Glasc",
-    "tags": ["heavy_cc"],
+    "tags": ["heavy_cc", "shielding"],
     "notes": ""
   },
   {
@@ -698,13 +698,13 @@
   {
     "id": "tag-117",
     "champion": "Senna",
-    "tags": ["poke", "healing"],
+    "tags": ["poke", "healing", "shielding"],
     "notes": ""
   },
   {
     "id": "tag-118",
     "champion": "Seraphine",
-    "tags": ["heavy_cc", "poke", "healing"],
+    "tags": ["heavy_cc", "poke", "healing", "shielding"],
     "notes": ""
   },
   {
@@ -722,7 +722,7 @@
   {
     "id": "tag-121",
     "champion": "Shen",
-    "tags": ["tank", "engage"],
+    "tags": ["tank", "engage", "shielding"],
     "notes": ""
   },
   {
@@ -764,7 +764,7 @@
   {
     "id": "tag-128",
     "champion": "Sona",
-    "tags": ["healing"],
+    "tags": ["healing", "shielding"],
     "notes": ""
   },
   {
@@ -812,7 +812,7 @@
   {
     "id": "tag-136",
     "champion": "Taric",
-    "tags": ["tank", "heavy_cc", "healing"],
+    "tags": ["tank", "heavy_cc", "healing", "shielding"],
     "notes": ""
   },
   {
@@ -824,7 +824,7 @@
   {
     "id": "tag-138",
     "champion": "Thresh",
-    "tags": ["heavy_cc", "engage"],
+    "tags": ["heavy_cc", "engage", "shielding"],
     "notes": ""
   },
   {

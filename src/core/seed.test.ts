@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { TABLE_NAMES, TABLES, tryParseCondition } from "./index";
+import { championKey, TABLE_NAMES, TABLES, tryParseCondition } from "./index";
 
 /** Guards the example data shipped in seed/: it must always load and its rules must parse. */
 describe("seed data", () => {
@@ -9,6 +9,13 @@ describe("seed data", () => {
 
   it.each(TABLE_NAMES)("%s matches its schema", (table) => {
     expect(() => TABLES[table].parse(load(table))).not.toThrow();
+  });
+
+  it("tags each champion at most once", () => {
+    const names = TABLES.championTags
+      .parse(load("championTags"))
+      .map((row) => championKey(row.champion));
+    expect(names.filter((name, i) => names.indexOf(name) !== i)).toEqual([]);
   });
 
   it("has only valid rule conditions", () => {

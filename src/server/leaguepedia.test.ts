@@ -1,4 +1,5 @@
 import type { ProGame } from "../core";
+import { testProGame } from "../core/testing";
 import { gamesFromRows, Leaguepedia, type LeaguepediaRow } from "./leaguepedia";
 
 const EVENT = {
@@ -22,6 +23,8 @@ function gameRows(gameId: string, blueWon = true) {
       Champion: role === "Bot" ? (side === "1" ? "Kai'Sa" : "Caitlyn") : `${role} Champ ${side}`,
       // Cargo sends null for empty cells.
       Items: role === "Bot" ? "Kraken Slayer;Berserker's Greaves;Infinity Edge" : null,
+      StatsPage: `V5 data:${gameId}`,
+      TimelinePage: `V5 data:${gameId}/Timeline`,
     })),
   );
 }
@@ -123,6 +126,80 @@ describe("Leaguepedia", () => {
       fetchImpl: fakeFetch([() => Response.json({ error: { code: "badquery", info: "nope" } })]),
     });
     await expect(client.sync([EVENT])).rejects.toThrow("badquery: nope");
+  });
+});
+
+describe("Leaguepedia timelines", () => {
+  const game = (id: string, pages = true): ProGame =>
+    ({
+      ...testProGame(id, {
+        blue: ["Malphite", "Zed", "Xerath", "Kai'Sa", "Lulu"],
+        red: ["Soraka", "Draven", "Ezreal", "Caitlyn", "Karma"],
+      }),
+      statsPage: pages ? `V5 data:${id}` : "",
+      timelinePage: pages ? `V5 data:${id}/Timeline` : "",
+    }) satisfies ProGame;
+
+  const stats = {
+    participants: Array.from({ length: 10 }, (_, i) => ({
+      participantId: i + 1,
+      teamId: i < 5 ? 100 : 200,
+      championName: `Champ${i + 1}`,
+    })),
+  };
+  const timeline = {
+    frames: [
+      { events: [{ type: "ITEM_PURCHASED", participantId: 4, itemId: 1055, timestamp: 2_000 }] },
+    ],
+  };
+  const page = (title: string, content: unknown) => ({
+    title,
+    revisions: [{ slots: { main: { content: JSON.stringify(content) } } }],
+  });
+
+  it("downloads several games per request and saves after each batch", async () => {
+    const urls: string[] = [];
+    const answer = () =>
+      Response.json({
+        query: {
+          pages: [
+            page("V5 data:A", stats),
+            page("V5 data:A/Timeline", timeline),
+            page("V5 data:B", stats),
+            { title: "V5 data:B/Timeline", missing: true },
+          ],
+        },
+      });
+    const saved: string[][] = [];
+    const client = new Leaguepedia({ ...quiet, fetchImpl: fakeFetch([answer], urls) });
+
+    const result = await client.timelines([game("A"), game("B"), game("C", false)], (batch) => {
+      saved.push(Object.keys(batch));
+      return Promise.resolve();
+    });
+
+    expect(urls).toHaveLength(1);
+    expect(new URL(urls[0] as string).searchParams.get("titles")).toBe(
+      "V5 data:A|V5 data:A/Timeline|V5 data:B|V5 data:B/Timeline",
+    );
+    expect(Object.keys(result.timelines)).toEqual(["A"]);
+    expect(result.timelines.A?.participants[3]?.purchases).toEqual([{ itemId: "1055", at: 2_000 }]);
+    expect(result.missing.sort()).toEqual(["B", "C"]);
+    expect(saved).toEqual([["A"]]);
+  });
+
+  it("maps renamed titles back to the ones asked for", async () => {
+    const answer = () =>
+      Response.json({
+        query: {
+          normalized: [{ from: "V5 data:A_1", to: "V5 data:A 1" }],
+          pages: [page("V5 data:A 1", stats), page("V5 data:A_1/Timeline", timeline)],
+        },
+      });
+    const client = new Leaguepedia({ ...quiet, fetchImpl: fakeFetch([answer]) });
+    const a = { ...game("A"), statsPage: "V5 data:A_1", timelinePage: "V5 data:A_1/Timeline" };
+    const result = await client.timelines([a]);
+    expect(result.missing).toEqual([]);
   });
 });
 

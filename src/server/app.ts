@@ -3,14 +3,15 @@ import { ZodError } from "zod";
 import { DEFAULT_PRO_EVENTS, isTableName, nextProSyncAt } from "../core";
 import type { DataDragon } from "./dataDragon";
 import type { Leaguepedia } from "./leaguepedia";
-import type { ProGameStore } from "./proGameStore";
+import type { ProGameStore, ProTimelineStore } from "./proGameStore";
 import type { TableStore } from "./tableStore";
 
 export interface AppDeps {
   store: TableStore;
   dataDragon: Pick<DataDragon, "get">;
   proGames: ProGameStore;
-  leaguepedia: Pick<Leaguepedia, "sync">;
+  proTimelines: ProTimelineStore;
+  leaguepedia: Pick<Leaguepedia, "sync" | "timelines">;
   /** The clock, so tests can move time forward. */
   now?: () => Date;
 }
@@ -20,6 +21,7 @@ export function createApi({
   store,
   dataDragon,
   proGames,
+  proTimelines,
   leaguepedia,
   now = () => new Date(),
 }: AppDeps): Hono {
@@ -59,9 +61,13 @@ export function createApi({
   /** The last pro game sync. `null` until you sync once. */
   api.get("/pro", async (c) => c.json((await proGames.read()) ?? null));
 
+  /** Purchases and sales per game, keyed by game id. */
+  api.get("/pro/timelines", async (c) => c.json(await proTimelines.read()));
+
   /**
    * Downloads the default pro events from Leaguepedia and replaces the saved
-   * games. Refused within PRO_SYNC_COOLDOWN_MS of the last successful sync.
+   * games, then downloads purchases for games that do not have them yet.
+   * Refused within PRO_SYNC_COOLDOWN_MS of the last successful sync.
    */
   api.post("/pro/sync", async (c) => {
     if (syncing) return c.json({ error: "A sync is already running" }, 409);
@@ -77,7 +83,14 @@ export function createApi({
       }
       const { snapshot, skippedGames } = await leaguepedia.sync(DEFAULT_PRO_EVENTS, now());
       await proGames.write(snapshot);
-      return c.json({ snapshot, skippedGames });
+
+      // Timelines never change, so only games without a saved one are downloaded.
+      const saved = await proTimelines.read();
+      const { missing } = await leaguepedia.timelines(
+        snapshot.games.filter((g) => !Object.hasOwn(saved, g.id)),
+        (batch) => proTimelines.add(batch),
+      );
+      return c.json({ snapshot, skippedGames, missingBuildOrders: missing });
     } catch (error) {
       return c.json({ error: (error as Error).message }, 502);
     } finally {

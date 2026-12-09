@@ -3,7 +3,8 @@ import { parseCondition } from "./condition";
 import { itemKind } from "./items";
 import { itemSetFromSummary, proBotChampions, summarizeProBuilds } from "./proBuilds";
 import { matchupFor, nextProSyncAt, perspectivesFor, type ProPerspective } from "./proGames";
-import { testFindItem, testProGame, testRegistry } from "./testing";
+import type { ProTimelines, TimelineParticipant } from "./proTimelines";
+import { testFindItem, testItems, testProGame, testRegistry } from "./testing";
 
 const registry = testRegistry();
 const kaisa = championKey("Kaisa");
@@ -63,13 +64,16 @@ describe("itemKind", () => {
   });
 });
 
+/** Item stats from games without a timeline: no sales or order known. */
+const noTimeline = { sold: 0, averageSoldAt: undefined, order: undefined };
+
 describe("summarizeProBuilds", () => {
   const summarize = (condition: string) =>
     summarizeProBuilds(
       games,
       { champion: kaisa, condition: parseCondition(condition) },
       registry,
-      testFindItem,
+      testItems,
     );
 
   it("counts every game the champion played in bot lane, on either side", () => {
@@ -86,8 +90,8 @@ describe("summarizeProBuilds", () => {
   it("ranks items by how many games ended with them and splits them by kind", () => {
     const { items } = summarize("always");
     expect(items.slice(0, 2)).toEqual([
-      { name: "Berserker's Greaves", kind: "boots", known: true, games: 3, wins: 2 },
-      { name: "Kraken Slayer", kind: "completed", known: true, games: 3, wins: 2 },
+      { name: "Berserker's Greaves", kind: "boots", known: true, games: 3, wins: 2, ...noTimeline },
+      { name: "Kraken Slayer", kind: "completed", known: true, games: 3, wins: 2, ...noTimeline },
     ]);
   });
 
@@ -113,11 +117,105 @@ describe("summarizeProBuilds", () => {
       odd,
       { champion: kaisa, condition: parseCondition("always") },
       registry,
-      testFindItem,
+      testItems,
     );
     expect(summary.items).toEqual([
-      { name: "Mystery Blade", kind: "other", known: false, games: 1, wins: 1 },
+      { name: "Mystery Blade", kind: "other", known: false, games: 1, wins: 1, ...noTimeline },
     ]);
+  });
+});
+
+describe("summarizeProBuilds with timelines", () => {
+  const min = (m: number, s = 0) => (m * 60 + s) * 1000;
+  const buy = (itemId: string, at: number) => ({ itemId, at });
+  const kaisa = (
+    side: "blue" | "red",
+    shopping: Pick<TimelineParticipant, "purchases" | "sales">,
+  ) => ({
+    participants: [
+      // Another player on the same side, to show the pro is found by champion.
+      { side, index: 0, champion: "Malphite", purchases: [buy("3031", min(1))], sales: [] },
+      { side, index: 3, champion: "Kaisa", ...shopping },
+    ],
+  });
+  const timelines: ProTimelines = {
+    g1: kaisa("blue", {
+      purchases: [
+        buy("1055", min(0, 5)), // Doran's Blade
+        buy("2003", min(0, 6)), // Health Potion
+        buy("6672", min(9)), // Kraken Slayer
+        buy("1001", min(9, 1)), // Boots: a component, not part of the build order
+        buy("3006", min(13)), // Berserker's Greaves
+        buy("3115", min(20)), // Nashor's Tooth
+      ],
+      sales: [buy("1055", min(20))],
+    }),
+    // Kai'Sa was on red in g2.
+    g2: kaisa("red", {
+      purchases: [
+        buy("1083", min(0, 10)), // Cull
+        buy("2003", min(0, 11)),
+        buy("3006", min(8)),
+        buy("3026", min(9)), // Guardian Angel
+        buy("6672", min(11)),
+      ],
+      sales: [buy("1083", min(15))],
+    }),
+  };
+  const summary = summarizeProBuilds(
+    games,
+    { champion: championKey("Kaisa"), condition: parseCondition("always") },
+    registry,
+    testItems,
+    timelines,
+  );
+
+  it("lists each game's finished items and boots in the order they were bought", () => {
+    const [g1, g2, g3] = summary.games;
+    expect(g1?.buildOrder).toEqual([
+      { name: "Kraken Slayer", at: min(9) },
+      { name: "Berserker's Greaves", at: min(13) },
+      { name: "Nashor's Tooth", at: min(20) },
+    ]);
+    expect(g2?.buildOrder.map((b) => b.name)).toEqual([
+      "Berserker's Greaves",
+      "Guardian Angel",
+      "Kraken Slayer",
+    ]);
+    expect(g3?.shopping).toBeUndefined();
+    expect(summary.gamesWithTimeline).toBe(2);
+  });
+
+  it("counts items that were sold, such as starters and Cull", () => {
+    expect(summary.games[0]?.sold).toEqual([{ name: "Doran's Blade", at: min(20) }]);
+    const doransBlade = summary.items.find((i) => i.name === "Doran's Blade");
+    expect(doransBlade).toMatchObject({ games: 1, sold: 1, averageSoldAt: min(20) });
+    expect(summary.items.find((i) => i.name === "Cull")).toMatchObject({ games: 1, sold: 1 });
+    // Used up in a recipe, never sold or kept: not counted.
+    expect(summary.items.find((i) => i.name === "Boots")).toBeUndefined();
+  });
+
+  it("averages where each item falls in the build", () => {
+    const kraken = summary.items.find((i) => i.name === "Kraken Slayer");
+    expect(kraken?.order).toEqual({ games: 2, averageSlot: 2, averageAt: min(10) });
+    expect(summary.items.find((i) => i.name === "Infinity Edge")?.order).toBeUndefined();
+  });
+
+  it("orders the suggested build by usual slot and picks the most common start", () => {
+    expect(summary.suggestion).toMatchObject({
+      ordered: true,
+      // Greaves averages slot 1.5, Kraken 2, Nashor's 3; IE has no timeline data and goes last.
+      buildOrder: ["Berserker's Greaves", "Kraken Slayer", "Nashor's Tooth", "Infinity Edge"],
+      starter: ["Doran's Blade", "Health Potion"],
+    });
+    const set = itemSetFromSummary(summary, {
+      champion: "Kai'Sa",
+      condition: "always",
+      source: "x",
+    });
+    expect(set.starter).toEqual(["Doran's Blade", "Health Potion"]);
+    expect(set.core).toEqual(summary.suggestion.buildOrder);
+    expect(set.notes).toContain("usual buy order");
   });
 });
 
@@ -137,7 +235,7 @@ describe("itemSetFromSummary", () => {
       games,
       { champion: kaisa, condition: parseCondition('enemy_adc == "Caitlyn"') },
       registry,
-      testFindItem,
+      testItems,
     );
     const set = itemSetFromSummary(summary, {
       champion: "Kai'Sa",
@@ -160,7 +258,7 @@ describe("itemSetFromSummary", () => {
       games,
       { champion: kaisa, condition: parseCondition("always") },
       registry,
-      testFindItem,
+      testItems,
     );
     expect(
       itemSetFromSummary(summary, { champion: "Kai'Sa", condition: "always", source: "x" }).name,

@@ -7,10 +7,13 @@ export function ItemRow({
   label,
   names,
   gameData,
+  numbered = false,
 }: {
   label: string;
   names: readonly string[];
   gameData: GameData;
+  /** Show 1, 2, 3... on each item, for lists in buy order. */
+  numbered?: boolean;
 }) {
   if (names.length === 0) return null;
   return (
@@ -25,6 +28,7 @@ export function ItemRow({
               className={item ? "item" : "item unknown"}
               title={item?.name ?? `Unknown item "${name}"`}
             >
+              {numbered && <span className="item-number">{index + 1}</span>}
               <Icon className="item-icon" src={item && itemIconUrl(gameData.version, item.image)} />
               <span>{item?.name ?? name}</span>
             </li>

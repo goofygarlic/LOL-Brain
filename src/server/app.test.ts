@@ -5,7 +5,7 @@ import { createApi } from "./app";
 import type { ProSnapshot, StaticData } from "../core";
 import { testProGame } from "../core/testing";
 import type { Leaguepedia } from "./leaguepedia";
-import { ProGameStore } from "./proGameStore";
+import { ProGameStore, ProTimelineStore } from "./proGameStore";
 import { TableStore } from "./tableStore";
 
 const staticData: StaticData = { version: "1.0.1", champions: [], items: [] };
@@ -26,6 +26,7 @@ describe("API", () => {
   let seedDir: string;
   let api: ReturnType<typeof createApi>;
   let sync: Leaguepedia["sync"];
+  let timelines: Leaguepedia["timelines"];
   let clock: Date;
 
   beforeEach(async () => {
@@ -33,11 +34,20 @@ describe("API", () => {
     seedDir = await mkdtemp(path.join(tmpdir(), "lol-brain-seed-"));
     clock = new Date("2026-12-09T00:00:00.000Z"); // the moment the test snapshot was synced
     sync = () => Promise.resolve({ snapshot, skippedGames: [] });
+    timelines = async (games, onBatch) => {
+      const found = Object.fromEntries(games.map((g) => [g.id, { participants: [] }]));
+      await onBatch?.(found);
+      return { timelines: found, missing: [] };
+    };
     api = createApi({
       store: new TableStore(dataDir, seedDir),
       dataDragon: { get: () => Promise.resolve(staticData) },
       proGames: new ProGameStore(path.join(dataDir, "proGames.json")),
-      leaguepedia: { sync: (...args) => sync(...args) },
+      proTimelines: new ProTimelineStore(path.join(dataDir, "proTimelines.json")),
+      leaguepedia: {
+        sync: (...args) => sync(...args),
+        timelines: (...args) => timelines(...args),
+      },
       now: () => clock,
     });
   });
@@ -111,7 +121,7 @@ describe("API", () => {
     it("syncs from Leaguepedia, saves the games and serves them", async () => {
       const response = await api.request("/pro/sync", { method: "POST" });
       expect(response.status).toBe(200);
-      expect(await response.json()).toEqual({ snapshot, skippedGames: [] });
+      expect(await response.json()).toEqual({ snapshot, skippedGames: [], missingBuildOrders: [] });
       expect(await (await api.request("/pro")).json()).toEqual(snapshot);
       expect(await readFile(path.join(dataDir, "proGames.json"), "utf8")).toContain("Kai'Sa");
     });
@@ -133,6 +143,23 @@ describe("API", () => {
       clock = new Date("2026-12-09T00:01:00.000Z");
       expect((await api.request("/pro/sync", { method: "POST" })).status).toBe(200);
       expect(calls).toBe(1);
+    });
+
+    it("downloads each game's build order once and keeps it across syncs", async () => {
+      const asked: string[][] = [];
+      const inner = timelines;
+      timelines = (games, onBatch) => {
+        asked.push(games.map((g) => g.id));
+        return inner(games, onBatch);
+      };
+      await api.request("/pro/sync", { method: "POST" });
+      expect(await (await api.request("/pro/timelines")).json()).toEqual({
+        g1: { participants: [] },
+      });
+
+      clock = new Date("2026-12-09T00:01:00.000Z");
+      await api.request("/pro/sync", { method: "POST" });
+      expect(asked).toEqual([["g1"], []]);
     });
 
     it("keeps the last good sync when Leaguepedia fails", async () => {

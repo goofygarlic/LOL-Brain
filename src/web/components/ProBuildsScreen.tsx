@@ -1,24 +1,25 @@
-import { type CSSProperties, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   type BuildRule,
   championKey,
-  type ItemKind,
+  formatGameTime,
   itemSetFromSummary,
   nextProSyncAt,
   proBotChampions,
-  type ProBuildGame,
-  type ProItemStat,
   type ProSnapshot,
+  type ProTimelines,
   summarizeProBuilds,
   tryParseCondition,
 } from "../../core";
 import { z } from "zod";
-import { api, championIconUrl, itemIconUrl } from "../api";
+import { api } from "../api";
 import type { GameData } from "../gameData";
 import type { TableHandle } from "../hooks/useTable";
 import { useLocalStorage } from "../hooks/useLocalStorage";
-import { Icon } from "./Icon";
 import { ItemRow } from "./ItemRow";
+import { formatDate, percent, plural } from "./pro/format";
+import { ProGameCard } from "./pro/ProGameCard";
+import { ProItemTable } from "./pro/ProItemTable";
 
 interface Props {
   gameData: GameData;
@@ -32,11 +33,8 @@ type Filter = z.infer<typeof filterSchema>;
 /** Below this many games, the suggestion comes with a small-sample warning. */
 const SMALL_SAMPLE = 5;
 
-const KIND_LABELS: Record<ItemKind, string> = {
-  completed: "Finished",
-  boots: "Boots",
-  other: "Other",
-};
+/** An item sold in at least this share of the games it was bought in shows as "usually sold". */
+const USUALLY_SOLD_SHARE = 0.5;
 
 /**
  * What pro ADCs built, from games synced off Leaguepedia. Pick a champion,
@@ -45,6 +43,7 @@ const KIND_LABELS: Record<ItemKind, string> = {
  */
 export function ProBuildsScreen({ gameData, buildRules, itemSets }: Props) {
   const [snapshot, setSnapshot] = useState<ProSnapshot | null>();
+  const [timelines, setTimelines] = useState<ProTimelines>({});
   const [error, setError] = useState<string>();
   const [syncing, setSyncing] = useState(false);
   const [savedName, setSavedName] = useState<string>();
@@ -55,9 +54,11 @@ export function ProBuildsScreen({ gameData, buildRules, itemSets }: Props) {
   );
 
   useEffect(() => {
-    api
-      .proGames()
-      .then(setSnapshot)
+    Promise.all([api.proGames(), api.proTimelines()])
+      .then(([games, saved]) => {
+        setSnapshot(games);
+        setTimelines(saved);
+      })
       .catch((e: unknown) => {
         setError(e instanceof Error ? e.message : String(e));
       });
@@ -68,13 +69,16 @@ export function ProBuildsScreen({ gameData, buildRules, itemSets }: Props) {
     setError(undefined);
     api
       .syncProGames()
-      .then(({ snapshot: next, skippedGames }) => {
+      .then(async ({ snapshot: next, skippedGames, missingBuildOrders }) => {
         setSnapshot(next);
-        if (skippedGames.length > 0) {
-          setError(
-            `${skippedGames.length} game(s) were left out because Leaguepedia has not filled in all ten players yet.`,
-          );
-        }
+        setTimelines(await api.proTimelines());
+        const notes = [
+          skippedGames.length > 0 &&
+            `${plural(skippedGames.length, "game")} left out because Leaguepedia has not filled in all ten players yet.`,
+          missingBuildOrders.length > 0 &&
+            `${plural(missingBuildOrders.length, "game")} without a timeline on Leaguepedia, so no build order for those.`,
+        ].filter(Boolean);
+        if (notes.length > 0) setError(notes.join(" "));
       })
       .catch((e: unknown) => {
         setError(e instanceof Error ? e.message : String(e));
@@ -96,9 +100,10 @@ export function ProBuildsScreen({ gameData, buildRules, itemSets }: Props) {
       snapshot.games,
       { champion: key, condition: parsed.condition },
       gameData.registry,
-      gameData.findItem,
+      { byName: gameData.findItem, byId: gameData.findItemById },
+      timelines,
     );
-  }, [snapshot, champion, parsed, gameData]);
+  }, [snapshot, timelines, champion, parsed, gameData]);
 
   // Your own rules for this champion, so you can check them against pro games in one click.
   const ruleConditions = useMemo(() => {
@@ -124,6 +129,12 @@ export function ProBuildsScreen({ gameData, buildRules, itemSets }: Props) {
     };
   }, [nextSyncTime]);
 
+  const usuallySold = useMemo(
+    () =>
+      (summary?.items ?? []).filter((i) => i.sold > 0 && i.sold / i.games >= USUALLY_SOLD_SHARE),
+    [summary],
+  );
+
   const source = snapshot?.events.map((e) => e.label).join(", ") ?? "";
 
   const saveAsItemSet = () => {
@@ -146,7 +157,11 @@ export function ProBuildsScreen({ gameData, buildRules, itemSets }: Props) {
         </div>
         <div className="pro-sync">
           <button type="button" onClick={sync} disabled={syncing || nextSync !== undefined}>
-            {syncing ? "Syncing…" : snapshot ? "Sync again" : "Sync from Leaguepedia"}
+            {syncing
+              ? "Syncing… (first time takes a minute or two)"
+              : snapshot
+                ? "Sync again"
+                : "Sync from Leaguepedia"}
           </button>
           {nextSync && (
             <span className="muted">Next sync available {nextSync.toLocaleString()}</span>
@@ -158,8 +173,8 @@ export function ProBuildsScreen({ gameData, buildRules, itemSets }: Props) {
       {snapshot === undefined && !error && <p className="muted">Loading pro games…</p>}
       {snapshot === null && (
         <p className="muted">
-          No pro games yet. Sync to download every game of {source || "the event"} (takes a few
-          seconds).
+          No pro games yet. Sync to download every game of {source || "the event"}. The first sync
+          also downloads each game&apos;s build order and takes a minute or two.
         </p>
       )}
 
@@ -225,19 +240,33 @@ export function ProBuildsScreen({ gameData, buildRules, itemSets }: Props) {
                       build.
                     </p>
                   )}
+                  <ItemRow label="Start" names={summary.suggestion.starter} gameData={gameData} />
                   <ItemRow
-                    label="Boots"
-                    names={summary.suggestion.boots ? [summary.suggestion.boots] : []}
+                    label={summary.suggestion.ordered ? "Build order" : "Core"}
+                    names={summary.suggestion.buildOrder}
                     gameData={gameData}
+                    numbered={summary.suggestion.ordered}
                   />
-                  <ItemRow label="Core" names={summary.suggestion.core} gameData={gameData} />
                   <ItemRow
                     label="Situational"
                     names={summary.suggestion.situational}
                     gameData={gameData}
                   />
+                  {usuallySold.length > 0 && (
+                    <p className="set-notes">
+                      Usually sold:{" "}
+                      {usuallySold
+                        .map(
+                          (i) =>
+                            `${i.name} (around ${formatGameTime(i.averageSoldAt ?? 0)}, ${i.sold} of ${i.games} games)`,
+                        )
+                        .join(", ")}
+                    </p>
+                  )}
                   <p className="set-notes">
-                    Ranked by how often pros finished the game with each item, not buy order.
+                    {summary.suggestion.ordered
+                      ? `Build order from the ${plural(summary.gamesWithTimeline, "game")} with a timeline on Leaguepedia.`
+                      : "No timelines yet, so items are ranked by how often pros finished with them, not buy order."}
                   </p>
                   <div className="card-actions">
                     <button type="button" onClick={saveAsItemSet}>
@@ -252,7 +281,7 @@ export function ProBuildsScreen({ gameData, buildRules, itemSets }: Props) {
                 </article>
 
                 <h3 className="subhead">Every item</h3>
-                <ItemStatsTable
+                <ProItemTable
                   items={summary.items}
                   gameCount={summary.games.length}
                   gameData={gameData}
@@ -263,7 +292,7 @@ export function ProBuildsScreen({ gameData, buildRules, itemSets }: Props) {
                 <h2 id="pro-games-heading">Games</h2>
                 <ol className="pro-games">
                   {summary.games.map((g) => (
-                    <ProGameRow key={`${g.game.id}-${g.view.side}`} game={g} gameData={gameData} />
+                    <ProGameCard key={`${g.game.id}-${g.view.side}`} game={g} gameData={gameData} />
                   ))}
                 </ol>
               </section>
@@ -273,116 +302,4 @@ export function ProBuildsScreen({ gameData, buildRules, itemSets }: Props) {
       )}
     </div>
   );
-}
-
-function ItemStatsTable({
-  items,
-  gameCount,
-  gameData,
-}: {
-  items: readonly ProItemStat[];
-  gameCount: number;
-  gameData: GameData;
-}) {
-  return (
-    <table className="pro-items">
-      <thead>
-        <tr>
-          <th>Item</th>
-          <th>Kind</th>
-          <th>Built in</th>
-          <th>Won</th>
-        </tr>
-      </thead>
-      <tbody>
-        {items.map((stat) => {
-          const item = gameData.findItem(stat.name);
-          return (
-            <tr key={stat.name} className={stat.known ? undefined : "unknown"}>
-              <td>
-                <span className="pro-item-name">
-                  <Icon
-                    className="item-icon small"
-                    src={item && itemIconUrl(gameData.version, item.image)}
-                  />
-                  {stat.name}
-                </span>
-              </td>
-              <td className="muted">{stat.known ? KIND_LABELS[stat.kind] : "Unknown"}</td>
-              <td>
-                <span
-                  className="share-bar"
-                  style={{ "--share": stat.games / gameCount } as CSSProperties}
-                >
-                  {stat.games} ({percent(stat.games, gameCount)})
-                </span>
-              </td>
-              <td>{percent(stat.wins, stat.games)}</td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
-  );
-}
-
-function ProGameRow({ game, gameData }: { game: ProBuildGame; gameData: GameData }) {
-  const { view, matchup, items } = game;
-  const portrait = (name: string) => {
-    const champion = gameData.registry.find(name);
-    return (
-      <Icon
-        className="icon small"
-        src={champion && championIconUrl(gameData.version, champion.image)}
-      />
-    );
-  };
-  return (
-    <li className={view.team.won ? "pro-game won" : "pro-game lost"}>
-      <div className="pro-game-head">
-        <strong>{view.team.won ? "W" : "L"}</strong>
-        <span>
-          {view.player.name} ({view.team.name}) vs {view.opponents.name}
-        </span>
-        <span className="muted">{formatDate(game.game.playedAt)}</span>
-      </div>
-      <div className="pro-game-lane">
-        <span title="Pro and their support">
-          {portrait(matchup.myChampion)}
-          {portrait(matchup.mySupport)}
-        </span>
-        <span className="muted">vs</span>
-        <span title="Enemy bot lane">
-          {portrait(matchup.enemyAdc)}
-          {portrait(matchup.enemySupport)}
-        </span>
-        <ol className="pro-game-items">
-          {items.map((name, i) => {
-            const item = gameData.findItem(name);
-            return (
-              <li key={`${name}-${i}`} title={name}>
-                <Icon
-                  className="item-icon small"
-                  src={item && itemIconUrl(gameData.version, item.image)}
-                />
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    </li>
-  );
-}
-
-function plural(count: number, noun: string): string {
-  return `${count} ${noun}${count === 1 ? "" : "s"}`;
-}
-
-function percent(part: number, whole: number): string {
-  return whole === 0 ? "–" : `${Math.round((part / whole) * 100)}%`;
-}
-
-function formatDate(iso: string): string {
-  const date = new Date(iso);
-  return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString();
 }

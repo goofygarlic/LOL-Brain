@@ -12,6 +12,7 @@ export interface GameData {
   registry: ChampionRegistry;
   items: readonly StaticItem[];
   findItem: (name: string) => StaticItem | undefined;
+  findItemById: (id: string) => StaticItem | undefined;
 }
 
 export function buildGameData(
@@ -20,11 +21,13 @@ export function buildGameData(
 ): GameData {
   const registry = new ChampionRegistry(staticData.champions, championTags);
   const itemsByKey = new Map(staticData.items.map((item) => [championKey(item.name), item]));
+  const itemsById = new Map(staticData.items.map((item) => [item.id, item]));
   return {
     version: staticData.version,
     registry,
     items: staticData.items,
     // Same forgiving normalization as champions: "infinity edge" finds "Infinity Edge".
     findItem: (name) => itemsByKey.get(championKey(name)),
+    findItemById: (id) => itemsById.get(id),
   };
 }

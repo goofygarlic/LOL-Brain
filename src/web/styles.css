@@ -1075,3 +1075,87 @@ code {
   margin: 0 0 0 auto;
   padding: 0;
 }
+
+.item-number {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding-left: 4px;
+}
+
+.pro-game summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.pro-game summary::-webkit-details-marker {
+  display: none;
+}
+
+.pro-game details[open] summary {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.pro-game-detail h4 {
+  margin: 10px 0 6px;
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.build-order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: build;
+}
+
+.build-order li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 2px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  counter-increment: build;
+}
+
+.build-order li::before {
+  content: counter(build);
+  color: var(--accent);
+  font-weight: 600;
+  padding-left: 4px;
+}
+
+.shop-visits {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.shop-visits td {
+  padding: 3px 6px;
+  vertical-align: top;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+}
+
+.shop-visits td:first-child {
+  width: 48px;
+  font-variant-numeric: tabular-nums;
+}
+
+.visit-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 10px 2px 0;
+}
+
+.visit-item.sold {
+  color: var(--warning);
+}

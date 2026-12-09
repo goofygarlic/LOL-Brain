@@ -5,8 +5,10 @@ import {
   type ProGame,
   type ProPlayer,
   type ProSnapshot,
+  type ProTimelines,
   POSITIONS,
 } from "../core";
+import { participantsFromRiotData } from "./riotGameData";
 
 /**
  * Reads pro games from Leaguepedia (lol.fandom.com), the community wiki that
@@ -35,6 +37,8 @@ const FIELDS = [
   "SP.Role=Role",
   "SP.Champion=Champion",
   "SP.Items=Items",
+  "PJM.StatsPage=StatsPage",
+  "PJM.TimelinePage=TimelinePage",
 ].join(",");
 
 // Cargo sends every value as a string, and null for empty cells.
@@ -54,13 +58,34 @@ const rowSchema = z.object({
   Role: cell,
   Champion: cell,
   Items: cell,
+  StatsPage: cell,
+  TimelinePage: cell,
 });
 type Row = z.infer<typeof rowSchema>;
 
-const responseSchema = z.union([
-  z.object({ cargoquery: z.array(z.object({ title: z.unknown() })) }),
-  z.object({ error: z.object({ code: z.string(), info: z.string() }) }),
-]);
+const cargoResponseSchema = z.object({
+  cargoquery: z.array(z.object({ title: z.unknown() })),
+});
+const errorResponseSchema = z.object({
+  error: z.object({ code: z.string(), info: z.string() }),
+});
+const pagesResponseSchema = z.object({
+  query: z.object({
+    normalized: z.array(z.object({ from: z.string(), to: z.string() })).default([]),
+    pages: z.array(
+      z.object({
+        title: z.string(),
+        missing: z.boolean().optional(),
+        revisions: z
+          .array(z.object({ slots: z.object({ main: z.object({ content: z.string() }) }) }))
+          .optional(),
+      }),
+    ),
+  }),
+});
+
+/** Games whose timelines are fetched in one request. Each timeline is about a megabyte. */
+const TIMELINE_BATCH = 4;
 
 const ROLE_TO_POSITION: Record<string, Position> = {
   top: "top",
@@ -80,6 +105,12 @@ export interface LeaguepediaOptions {
   /** Tries per page before giving up when Leaguepedia is busy. */
   attempts?: number;
   log?: (message: string) => void;
+}
+
+export interface TimelineResult {
+  timelines: ProTimelines;
+  /** Games whose stats or timeline page is missing or could not be read. */
+  missing: string[];
 }
 
 export interface SyncResult {
@@ -137,20 +168,86 @@ export class Leaguepedia {
     const params = new URLSearchParams({
       action: "cargoquery",
       format: "json",
-      tables: "ScoreboardGames=SG,ScoreboardPlayers=SP",
-      join_on: "SG.GameId=SP.GameId",
+      // PostgameJsonMetadata names the pages holding Riot's stats and timeline for each game.
+      // Cargo joins are left joins, so games without those pages still come back.
+      tables: "ScoreboardGames=SG,ScoreboardPlayers=SP,PostgameJsonMetadata=PJM",
+      join_on: "SG.GameId=SP.GameId,SG.RiotPlatformGameId=PJM.RiotPlatformGameId",
       fields: FIELDS,
       where: `SG.OverviewPage="${event.overviewPage.replaceAll('"', '\\"')}"`,
       order_by: "SG.DateTime_UTC,SG.GameId",
       limit: String(PAGE_SIZE),
       offset: String(offset),
     });
-    const body = await this.#getWithRetry(`${API}?${params.toString()}`);
-    return body.map((entry) => rowSchema.parse(entry));
+    const body = cargoResponseSchema.parse(await this.#getWithRetry(params));
+    return body.cargoquery.map((entry) => rowSchema.parse(entry.title));
   }
 
-  /** GETs one page, waiting longer after each "too many requests" answer. */
-  async #getWithRetry(url: string): Promise<unknown[]> {
+  /**
+   * Downloads the purchases and sales of each game from Riot's stats and
+   * timeline pages, a few games per request. `onBatch` runs after every
+   * request so progress is saved even if a later request fails.
+   */
+  async timelines(
+    games: readonly ProGame[],
+    onBatch: (batch: ProTimelines) => Promise<void> = () => Promise.resolve(),
+  ): Promise<TimelineResult> {
+    const timelines: ProTimelines = {};
+    const missing = games.filter((g) => !g.statsPage || !g.timelinePage).map((g) => g.id);
+    const withPages = games.filter((g) => g.statsPage && g.timelinePage);
+
+    for (let start = 0; start < withPages.length; start += TIMELINE_BATCH) {
+      if (start > 0) await sleep(this.#pauseMs);
+      const batch = withPages.slice(start, start + TIMELINE_BATCH);
+      const pages = await this.#pageContents(batch.flatMap((g) => [g.statsPage, g.timelinePage]));
+      const found: ProTimelines = {};
+      for (const game of batch) {
+        const stats = pages.get(game.statsPage);
+        const timeline = pages.get(game.timelinePage);
+        try {
+          if (stats === undefined || timeline === undefined) throw new Error("page missing");
+          found[game.id] = {
+            participants: participantsFromRiotData(JSON.parse(stats), JSON.parse(timeline)),
+          };
+        } catch (error) {
+          this.#log(`No build order for ${game.id}: ${(error as Error).message}`);
+          missing.push(game.id);
+        }
+      }
+      Object.assign(timelines, found);
+      await onBatch(found);
+      this.#log(
+        `Build orders: ${Math.min(start + TIMELINE_BATCH, withPages.length)}/${withPages.length} games`,
+      );
+    }
+    return { timelines, missing };
+  }
+
+  /** The text of each wiki page, by the title asked for. Missing pages are left out. */
+  async #pageContents(titles: readonly string[]): Promise<Map<string, string>> {
+    const params = new URLSearchParams({
+      action: "query",
+      format: "json",
+      formatversion: "2",
+      prop: "revisions",
+      rvprop: "content",
+      rvslots: "main",
+      titles: titles.join("|"),
+    });
+    const { query } = pagesResponseSchema.parse(await this.#getWithRetry(params));
+    // The wiki may rename a title (e.g. underscores to spaces); map answers back to what we asked.
+    const asked = new Map(query.normalized.map((n) => [n.to, n.from]));
+    const contents = new Map<string, string>();
+    for (const page of query.pages) {
+      const content = page.revisions?.[0]?.slots.main.content;
+      if (page.missing || content === undefined) continue;
+      contents.set(asked.get(page.title) ?? page.title, content);
+    }
+    return contents;
+  }
+
+  /** GETs one API answer, waiting longer after each "too many requests" answer. */
+  async #getWithRetry(params: URLSearchParams): Promise<unknown> {
+    const url = `${API}?${params.toString()}`;
     for (let attempt = 1; ; attempt++) {
       const response = await this.#fetch(url, {
         headers: { "user-agent": USER_AGENT },
@@ -160,12 +257,14 @@ export class Leaguepedia {
       if (!busy && !response.ok) {
         throw new Error(`Leaguepedia answered ${response.status} ${response.statusText}`);
       }
-      const body = busy ? undefined : responseSchema.parse(await response.json());
-      if (body && "cargoquery" in body) return body.cargoquery.map((entry) => entry.title);
+      const json: unknown = busy ? undefined : await response.json();
+      const failure = busy ? undefined : errorResponseSchema.safeParse(json);
+      if (failure && !failure.success) return json;
 
-      const rateLimited = busy || body?.error.code === "ratelimited";
+      const error = failure?.data.error;
+      const rateLimited = busy || error?.code === "ratelimited";
       if (!rateLimited || attempt >= this.#attempts) {
-        const reason = body ? `${body.error.code}: ${body.error.info}` : `HTTP ${response.status}`;
+        const reason = error ? `${error.code}: ${error.info}` : `HTTP ${response.status}`;
         throw new Error(`Leaguepedia query failed (${reason})`);
       }
       const wait = this.#pauseMs * 2 ** attempt;
@@ -201,6 +300,8 @@ export function gamesFromRows(
       event,
       patch: first.Patch,
       playedAt: toIsoUtc(first.PlayedAt),
+      statsPage: first.StatsPage,
+      timelinePage: first.TimelinePage,
       blue,
       red,
     });

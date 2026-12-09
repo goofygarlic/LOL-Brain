@@ -1,4 +1,9 @@
-import { type ProSnapshot, proSnapshotSchema } from "../core";
+import {
+  type ProSnapshot,
+  proSnapshotSchema,
+  type ProTimelines,
+  proTimelinesFileSchema,
+} from "../core";
 import { readIfExists, writeJsonAtomic } from "./jsonFile";
 
 /**
@@ -16,5 +21,25 @@ export class ProGameStore {
 
   async write(snapshot: ProSnapshot): Promise<void> {
     await writeJsonAtomic(this.file, proSnapshotSchema.parse(snapshot));
+  }
+}
+
+/**
+ * Purchases and sales per pro game, kept separately from the snapshot and
+ * never replaced: a game's timeline never changes, so each is downloaded once.
+ */
+export class ProTimelineStore {
+  constructor(private readonly file: string) {}
+
+  async read(): Promise<ProTimelines> {
+    const text = await readIfExists(this.file);
+    return text === undefined ? {} : proTimelinesFileSchema.parse(JSON.parse(text)).timelines;
+  }
+
+  /** Adds timelines for more games, keeping the ones already saved. */
+  async add(timelines: ProTimelines): Promise<void> {
+    if (Object.keys(timelines).length === 0) return;
+    const merged = { ...(await this.read()), ...timelines };
+    await writeJsonAtomic(this.file, proTimelinesFileSchema.parse({ timelines: merged }));
   }
 }

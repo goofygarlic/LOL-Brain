@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { StaticData } from "../core";
 import { api } from "./api";
+import { CompTargetsScreen } from "./components/CompTargetsScreen";
 import { MatchupScreen } from "./components/MatchupScreen";
 import { ProBuildsScreen } from "./components/ProBuildsScreen";
 import { TableEditor } from "./components/TableEditor";
@@ -14,6 +15,7 @@ const TABS = [
   { id: "itemSets", label: "Item sets" },
   { id: "buildRules", label: "Build rules" },
   { id: "matchupNotes", label: "Matchup notes" },
+  { id: "compTargets", label: "Comp targets" },
   { id: "championTags", label: "Champion tags" },
 ] as const;
 
@@ -35,6 +37,7 @@ export function App() {
     itemSets: useTable("itemSets"),
     buildRules: useTable("buildRules"),
     matchupNotes: useTable("matchupNotes"),
+    compTargets: useTable("compTargets"),
   };
 
   useEffect(() => {
@@ -58,7 +61,7 @@ export function App() {
   );
 
   // One case per table keeps each editor's row type exact.
-  const renderEditor = (table: Exclude<TabId, "matchup" | "proBuilds">) => {
+  const renderEditor = (table: Exclude<TabId, "matchup" | "proBuilds" | "compTargets">) => {
     if (!gameData) return null;
     const common = { gameData, itemSetNames };
     switch (table) {
@@ -103,6 +106,7 @@ export function App() {
             itemSets={tables.itemSets.rows}
             buildRules={tables.buildRules.rows}
             matchupNotes={tables.matchupNotes.rows}
+            compTargets={tables.compTargets.rows}
           />
         )}
         {gameData && tab === "proBuilds" && (
@@ -112,7 +116,14 @@ export function App() {
             itemSets={tables.itemSets}
           />
         )}
-        {gameData && tab !== "matchup" && tab !== "proBuilds" && renderEditor(tab)}
+        {gameData && tab === "compTargets" && (
+          <CompTargetsScreen handle={tables.compTargets} gameData={gameData} />
+        )}
+        {gameData &&
+          tab !== "matchup" &&
+          tab !== "proBuilds" &&
+          tab !== "compTargets" &&
+          renderEditor(tab)}
       </main>
     </div>
   );

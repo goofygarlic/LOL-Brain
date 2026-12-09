@@ -1159,3 +1159,152 @@ code {
 .visit-item.sold {
   color: var(--warning);
 }
+
+/* Comp gaps: what each team still lacks, and picks that would cover it. */
+.comp-gaps {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.gap-teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.gap-team {
+  padding-left: 8px;
+  border-left: 3px solid var(--blue-side);
+}
+
+.gap-team.red {
+  border-left-color: var(--red-side);
+}
+
+.gap-team-title {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.gap-list {
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.gap-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--warning);
+}
+
+.gap-met {
+  font-size: 0.85rem;
+  color: var(--ok);
+}
+
+.gap-suggestions .subhead {
+  margin: 10px 0 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.gap-lane {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 0.82rem;
+}
+
+.gap-lane-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gap-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gap-pick {
+  display: grid;
+  grid-template-columns: 28px auto;
+  grid-template-rows: auto auto;
+  column-gap: 6px;
+  align-items: center;
+  padding: 3px 8px 3px 3px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.gap-pick:hover {
+  border-color: var(--accent);
+}
+
+.gap-pick-icon {
+  grid-row: span 2;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+}
+
+.gap-pick-name {
+  font-size: 0.8rem;
+}
+
+.gap-pick-fills {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+/* Comp targets tab: the grid, then pro comps compared with each target. */
+.comp-targets {
+  display: grid;
+  gap: 16px;
+}
+
+.pro-comps-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pro-comps-header h2 {
+  margin: 0;
+}
+
+.pro-comps-header .spacer {
+  flex: 1;
+}
+
+.pro-comps-table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.pro-comps-table th,
+.pro-comps-table td {
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.pro-comps-table th[scope="row"],
+.pro-comps-table thead th:first-child {
+  text-align: left;
+}

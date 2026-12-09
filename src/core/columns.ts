@@ -53,6 +53,14 @@ export const COLUMNS: Record<TableName, readonly ColumnSpec[]> = {
     { field: "waveGoal", header: "Wave goal", kind: "longText" },
     { field: "status", header: "Status", kind: "text" },
   ],
+  compTargets: [
+    { field: "id", header: "Id", kind: "text", hidden: true },
+    { field: "enabled", header: "On", kind: "boolean" },
+    { field: "name", header: "Name", kind: "text" },
+    { field: "tags", header: "Tags", kind: "list" },
+    { field: "min", header: "At least", kind: "number" },
+    { field: "notes", header: "Notes", kind: "longText" },
+  ],
 };
 
 type Row = Record<string, unknown>;

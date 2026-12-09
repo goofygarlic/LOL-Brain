@@ -20,13 +20,15 @@ export const TEST_CHAMPIONS: StaticChampion[] = [
 ];
 
 export const TEST_TAGS: { champion: string; tags: ManualTag[] }[] = [
-  { champion: "Malphite", tags: ["tank", "engage", "heavy_cc"] },
-  { champion: "Nautilus", tags: ["tank", "engage", "heavy_cc"] },
-  { champion: "Leona", tags: ["tank", "engage", "heavy_cc"] },
-  { champion: "Zed", tags: ["assassin", "burst"] },
-  { champion: "Xerath", tags: ["poke", "burst"] },
-  { champion: "Karma", tags: ["poke", "shielding"] },
-  { champion: "Soraka", tags: ["healing"] },
+  { champion: "Malphite", tags: ["tank", "engage", "heavy_cc", "ap"] },
+  { champion: "Nautilus", tags: ["tank", "engage", "heavy_cc", "ap"] },
+  { champion: "Leona", tags: ["tank", "engage", "heavy_cc", "ap"] },
+  { champion: "Zed", tags: ["assassin", "burst", "ad"] },
+  { champion: "Xerath", tags: ["poke", "burst", "ap"] },
+  { champion: "Karma", tags: ["poke", "shielding", "ap"] },
+  { champion: "Kai'Sa", tags: ["hybrid"] },
+  { champion: "Caitlyn", tags: ["ad"] },
+  { champion: "Soraka", tags: ["healing", "ap"] },
 ];
 
 export function testRegistry(): ChampionRegistry {

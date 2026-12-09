@@ -16,12 +16,12 @@ You need [Node.js](https://nodejs.org/) 22 or newer.
 ```powershell
 cd LOL-Brain
 npm install
-npm run dev
+npm run build
+npm start
 ```
 
-Then open <http://localhost:5173>. The first start downloads the current patch from Data Dragon; after that it works offline too.
+Then open <http://localhost:5174>.
 
-To run without the dev tooling: `npm run build`, then `npm start`, and open <http://localhost:5174>.
 
 ## Using it
 

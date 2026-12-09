@@ -1,4 +1,6 @@
-import { ChampionRegistry, type StaticChampion } from "./champions";
+import { ChampionRegistry, type StaticChampion, type StaticItem } from "./champions";
+import { POSITIONS } from "./positions";
+import type { ProGame } from "./proGames";
 import type { ManualTag } from "./tags";
 
 /** A small, fixed champion list for unit tests, so tests never hit the network. */
@@ -33,4 +35,65 @@ export const TEST_TAGS: { champion: string; tags: ManualTag[] }[] = [
 
 export function testRegistry(): ChampionRegistry {
   return new ChampionRegistry(TEST_CHAMPIONS, TEST_TAGS);
+}
+
+const item = (id: string, name: string, gold: number, tags: string[], into: string[] = []) => ({
+  id,
+  name,
+  image: `${id}.png`,
+  gold,
+  tags,
+  into,
+});
+
+/** A handful of real items with real prices, tags and build paths, trimmed for tests. */
+export const TEST_ITEMS: StaticItem[] = [
+  item("3031", "Infinity Edge", 3450, ["CriticalStrike", "Damage"]),
+  item("6672", "Kraken Slayer", 3100, ["AttackSpeed", "Damage", "OnHit"]),
+  item("3036", "Lord Dominik's Regards", 3100, ["ArmorPenetration", "Damage"]),
+  item("3115", "Nashor's Tooth", 2900, ["AttackSpeed", "SpellDamage"]),
+  item("3026", "Guardian Angel", 3200, ["Armor", "Damage"]),
+  item("3006", "Berserker's Greaves", 1100, ["AttackSpeed", "Boots"]),
+  item("1001", "Boots", 300, ["Boots"], ["3006"]),
+  item("1038", "B. F. Sword", 1300, ["Damage"], ["3031"]),
+  item("1055", "Doran's Blade", 450, ["Damage", "Lane"]),
+  item("2003", "Health Potion", 50, ["Consumable"]),
+];
+
+export function testFindItem(name: string): StaticItem | undefined {
+  return TEST_ITEMS.find((i) => i.name.toLowerCase() === name.toLowerCase());
+}
+
+/** Five champions per side, in lane order: top, jungle, mid, bot, support. */
+export function testProGame(
+  id: string,
+  {
+    blue,
+    red,
+    blueWon = true,
+    items = {},
+  }: {
+    blue: [string, string, string, string, string];
+    red: [string, string, string, string, string];
+    blueWon?: boolean;
+    /** Final items by champion name. */
+    items?: Record<string, string[]>;
+  },
+): ProGame {
+  const team = (name: string, champions: readonly string[], won: boolean) => ({
+    name,
+    won,
+    players: POSITIONS.map((position, i) => {
+      const champion = champions[i] ?? "";
+      return { name: `${name} ${position}`, position, champion, items: items[champion] ?? [] };
+    }),
+  });
+  return {
+    id,
+    event: "Test Worlds",
+    patch: "26.20",
+    playedAt: "2026-10-20T08:00:00.000Z",
+    blue: team("Blue Team", blue, blueWon),
+    red: team("Red Team", red, !blueWon),
+  };
 }

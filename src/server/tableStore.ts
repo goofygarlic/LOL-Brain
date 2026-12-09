@@ -1,7 +1,7 @@
-import { randomUUID } from "node:crypto";
-import { copyFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { TABLES, type TableName, type TableRows } from "../core";
+import { readIfExists, writeJsonAtomic } from "./jsonFile";
 
 /**
  * Keeps each table as a pretty-printed JSON file in the data folder.
@@ -23,12 +23,7 @@ export class TableStore {
   /** Validates and saves a whole table. Throws a ZodError if any row is invalid. */
   async write<T extends TableName>(table: T, rows: unknown): Promise<TableRows[T]> {
     const valid = TABLES[table].parse(rows) as TableRows[T];
-    await mkdir(this.dataDir, { recursive: true });
-    // Write to a temp file and rename, so a crash mid-write never leaves a half-written table.
-    const target = this.#fileFor(table);
-    const temp = `${target}.${randomUUID()}.tmp`;
-    await writeFile(temp, JSON.stringify(valid, null, 2) + "\n", "utf8");
-    await rename(temp, target);
+    await writeJsonAtomic(this.#fileFor(table), valid);
     return valid;
   }
 
@@ -47,14 +42,5 @@ export class TableStore {
     await mkdir(this.dataDir, { recursive: true });
     await copyFile(seed, target);
     return readFile(target, "utf8");
-  }
-}
-
-async function readIfExists(file: string): Promise<string | undefined> {
-  try {
-    return await readFile(file, "utf8");
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
-    throw error;
   }
 }

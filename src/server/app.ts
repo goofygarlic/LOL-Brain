@@ -1,17 +1,30 @@
 import { Hono } from "hono";
 import { ZodError } from "zod";
-import { isTableName } from "../core";
+import { DEFAULT_PRO_EVENTS, isTableName, nextProSyncAt } from "../core";
 import type { DataDragon } from "./dataDragon";
+import type { Leaguepedia } from "./leaguepedia";
+import type { ProGameStore } from "./proGameStore";
 import type { TableStore } from "./tableStore";
 
 export interface AppDeps {
   store: TableStore;
   dataDragon: Pick<DataDragon, "get">;
+  proGames: ProGameStore;
+  leaguepedia: Pick<Leaguepedia, "sync">;
+  /** The clock, so tests can move time forward. */
+  now?: () => Date;
 }
 
 /** The HTTP API. Built from injected dependencies so tests can use temp folders and fake data. */
-export function createApi({ store, dataDragon }: AppDeps): Hono {
+export function createApi({
+  store,
+  dataDragon,
+  proGames,
+  leaguepedia,
+  now = () => new Date(),
+}: AppDeps): Hono {
   const api = new Hono();
+  let syncing = false;
 
   api.get("/health", (c) => c.json({ ok: true }));
 
@@ -40,6 +53,35 @@ export function createApi({ store, dataDragon }: AppDeps): Hono {
       }
       if (error instanceof SyntaxError) return c.json({ error: "Body is not valid JSON" }, 400);
       throw error;
+    }
+  });
+
+  /** The last pro game sync. `null` until you sync once. */
+  api.get("/pro", async (c) => c.json((await proGames.read()) ?? null));
+
+  /**
+   * Downloads the default pro events from Leaguepedia and replaces the saved
+   * games. Refused within PRO_SYNC_COOLDOWN_MS of the last successful sync.
+   */
+  api.post("/pro/sync", async (c) => {
+    if (syncing) return c.json({ error: "A sync is already running" }, 409);
+    // Claimed before the first await, so two quick presses cannot both get through.
+    syncing = true;
+    try {
+      const next = nextProSyncAt((await proGames.read())?.syncedAt, now());
+      if (next) {
+        return c.json(
+          { error: `Synced recently. Next sync allowed ${next.toISOString()}`, nextSyncAt: next },
+          429,
+        );
+      }
+      const { snapshot, skippedGames } = await leaguepedia.sync(DEFAULT_PRO_EVENTS, now());
+      await proGames.write(snapshot);
+      return c.json({ snapshot, skippedGames });
+    } catch (error) {
+      return c.json({ error: (error as Error).message }, 502);
+    } finally {
+      syncing = false;
     }
   });
 

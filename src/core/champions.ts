@@ -73,6 +73,10 @@ export interface StaticItem {
   /** Icon file name, e.g. "6672.png". */
   image: string;
   gold: number;
+  /** Data Dragon stat tags, e.g. "CriticalStrike", "Boots", "Consumable". */
+  tags: string[];
+  /** Ids of the items this one builds into. Empty for finished items. */
+  into: string[];
 }
 
 /** Champions and items for one patch, as served by the local API. */

@@ -33,19 +33,35 @@ const itemFileSchema = z.object({
       gold: z.object({ total: z.number(), purchasable: z.boolean() }),
       maps: z.record(z.string(), z.boolean()),
       image: z.object({ full: z.string() }),
+      tags: z.array(z.string()).default([]),
+      into: z.array(z.string()).default([]),
       inStore: z.boolean().optional(),
       requiredChampion: z.string().optional(),
       requiredAlly: z.string().optional(),
     }),
   ),
 });
+/**
+ * Bumped whenever the cached shape changes. A cache in an older format is
+ * downloaded again when online, and still used (with defaults) when offline.
+ */
+export const CACHE_FORMAT = 2;
+
 const staticDataSchema = z.object({
+  format: z.number().default(1),
   version: z.string(),
   champions: z.array(
     z.object({ id: z.string(), name: z.string(), attackRange: z.number(), image: z.string() }),
   ),
   items: z.array(
-    z.object({ id: z.string(), name: z.string(), image: z.string(), gold: z.number() }),
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      image: z.string(),
+      gold: z.number(),
+      tags: z.array(z.string()).default([]),
+      into: z.array(z.string()).default([]),
+    }),
   ),
 });
 
@@ -83,12 +99,13 @@ export class DataDragon {
     }
 
     const cached = await this.#readCache(latest);
-    if (cached) return cached;
+    if (cached?.format === CACHE_FORMAT) return toStaticData(cached);
 
     this.log(`Downloading Data Dragon patch ${latest}`);
     const data = await this.#download(latest);
     await mkdir(this.cacheDir, { recursive: true });
-    await writeFile(this.#cacheFile(latest), JSON.stringify(data), "utf8");
+    const file: CachedData = { format: CACHE_FORMAT, ...data };
+    await writeFile(this.#cacheFile(latest), JSON.stringify(file), "utf8");
     return data;
   }
 
@@ -120,7 +137,14 @@ export class DataDragon {
         !item.requiredAlly;
       if (!buyable || seen.has(item.name)) continue;
       seen.add(item.name);
-      items.push({ id, name: item.name, image: item.image.full, gold: item.gold.total });
+      items.push({
+        id,
+        name: item.name,
+        image: item.image.full,
+        gold: item.gold.total,
+        tags: item.tags,
+        into: item.into,
+      });
     }
     items.sort((a, b) => a.name.localeCompare(b.name));
 
@@ -137,7 +161,7 @@ export class DataDragon {
     return path.join(this.cacheDir, `${version}.json`);
   }
 
-  async #readCache(version: string): Promise<StaticData | undefined> {
+  async #readCache(version: string): Promise<CachedData | undefined> {
     try {
       return staticDataSchema.parse(JSON.parse(await readFile(this.#cacheFile(version), "utf8")));
     } catch {
@@ -154,10 +178,17 @@ export class DataDragon {
       .reverse();
     for (const version of versions) {
       const data = await this.#readCache(version);
-      if (data) return data;
+      if (data) return toStaticData(data);
     }
     return undefined;
   }
+}
+
+type CachedData = z.infer<typeof staticDataSchema>;
+
+/** Drops the cache-only format marker so the API serves plain StaticData. */
+function toStaticData({ version, champions, items }: CachedData): StaticData {
+  return { version, champions, items };
 }
 
 /** Compares patch strings numerically, so "15.10.1" sorts after "15.9.1". */

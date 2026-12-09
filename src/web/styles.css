@@ -905,3 +905,173 @@ code {
   background: color-mix(in srgb, var(--danger) 18%, transparent);
   box-shadow: inset 3px 0 0 var(--danger);
 }
+
+/* Pro builds: what pro ADCs finished games with, from Leaguepedia. */
+.pro-source {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pro-source h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.pro-source p {
+  margin: 4px 0 0;
+}
+
+.pro-sync {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 0.8rem;
+}
+
+.pro-filters {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+
+.pro-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.pro-filters label.grow {
+  flex: 1;
+}
+
+.pro-filters select {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  min-width: 200px;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.card-actions button {
+  white-space: nowrap;
+}
+
+.item-icon.small,
+.icon.small {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+
+.pro-items {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.pro-items th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: normal;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pro-items td {
+  padding: 4px 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+}
+
+.pro-items tr.unknown td:first-child {
+  color: var(--warning);
+}
+
+.pro-item-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* A bar behind the number, as wide as the share of games. */
+.share-bar {
+  display: inline-block;
+  min-width: 110px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--accent) 35%, transparent) calc(var(--share) * 100%),
+    transparent 0
+  );
+}
+
+.pro-games {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pro-game {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+
+.pro-game.won {
+  border-left-color: var(--ok);
+}
+
+.pro-game.lost {
+  border-left-color: var(--danger);
+}
+
+.pro-game-head {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.pro-game-head .muted {
+  margin-left: auto;
+}
+
+.pro-game-lane {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.pro-game-lane > span {
+  display: flex;
+  gap: 2px;
+}
+
+.pro-game-items {
+  display: flex;
+  gap: 3px;
+  list-style: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+}

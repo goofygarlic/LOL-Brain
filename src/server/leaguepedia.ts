@@ -70,6 +70,11 @@ const errorResponseSchema = z.object({
   error: z.object({ code: z.string(), info: z.string() }),
 });
 const pagesResponseSchema = z.object({
+  /**
+   * Present when the wiki stopped early because the answer grew too large
+   * (it caps one answer at a few megabytes). Send these values back to get the rest.
+   */
+  continue: z.record(z.string(), z.string()).optional(),
   query: z.object({
     normalized: z.array(z.object({ from: z.string(), to: z.string() })).default([]),
     pages: z.array(
@@ -224,7 +229,7 @@ export class Leaguepedia {
 
   /** The text of each wiki page, by the title asked for. Missing pages are left out. */
   async #pageContents(titles: readonly string[]): Promise<Map<string, string>> {
-    const params = new URLSearchParams({
+    const base = {
       action: "query",
       format: "json",
       formatversion: "2",
@@ -232,15 +237,23 @@ export class Leaguepedia {
       rvprop: "content",
       rvslots: "main",
       titles: titles.join("|"),
-    });
-    const { query } = pagesResponseSchema.parse(await this.#getWithRetry(params));
-    // The wiki may rename a title (e.g. underscores to spaces); map answers back to what we asked.
-    const asked = new Map(query.normalized.map((n) => [n.to, n.from]));
+    };
     const contents = new Map<string, string>();
-    for (const page of query.pages) {
-      const content = page.revisions?.[0]?.slots.main.content;
-      if (page.missing || content === undefined) continue;
-      contents.set(asked.get(page.title) ?? page.title, content);
+    let next: Record<string, string> | undefined = {};
+    // Each continuation returns at least one more page, so this always ends; the cap is a backstop.
+    for (let request = 0; next && request <= titles.length; request++) {
+      if (request > 0) await sleep(this.#pauseMs);
+      const answer = pagesResponseSchema.parse(
+        await this.#getWithRetry(new URLSearchParams({ ...base, ...next })),
+      );
+      // The wiki may rename a title (e.g. underscores to spaces); map answers back to what we asked.
+      const asked = new Map(answer.query.normalized.map((n) => [n.to, n.from]));
+      for (const page of answer.query.pages) {
+        const content = page.revisions?.[0]?.slots.main.content;
+        if (page.missing || content === undefined) continue;
+        contents.set(asked.get(page.title) ?? page.title, content);
+      }
+      next = answer.continue;
     }
     return contents;
   }

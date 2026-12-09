@@ -2,17 +2,20 @@ import { useMemo } from "react";
 import {
   type BuildRule,
   buildEvaluationContext,
+  type CompTarget,
   EMPTY_MATCHUP,
   findMatchupNotes,
   type ItemSet,
   type Matchup,
   type MatchupNote,
   matchupSchema,
+  proPickCounts,
   type RuleMatch,
   selectItemSets,
 } from "../../core";
 import type { GameData } from "../gameData";
 import { useLocalStorage } from "../hooks/useLocalStorage";
+import { useProGames } from "../hooks/useProGames";
 import { DraftBoard } from "./DraftBoard";
 import { ItemRow } from "./ItemRow";
 import { NoteCard } from "./NoteCard";
@@ -22,13 +25,23 @@ interface Props {
   itemSets: readonly ItemSet[];
   buildRules: readonly BuildRule[];
   matchupNotes: readonly MatchupNote[];
+  compTargets: readonly CompTarget[];
 }
 
 /**
  * Lay out both teams on the draft board; see the item set your rules pick
  * and every matchup note that applies. Updates with every pick.
  */
-export function MatchupScreen({ gameData, itemSets, buildRules, matchupNotes }: Props) {
+export function MatchupScreen({
+  gameData,
+  itemSets,
+  buildRules,
+  matchupNotes,
+  compTargets,
+}: Props) {
+  // Pro picks only break ties between suggestions, so the board works without a sync.
+  const { games } = useProGames();
+  const proPicks = useMemo(() => proPickCounts(games), [games]);
   const [matchup, setMatchup] = useLocalStorage<Matchup>(
     "lol-brain.matchup",
     EMPTY_MATCHUP,
@@ -53,7 +66,13 @@ export function MatchupScreen({ gameData, itemSets, buildRules, matchupNotes }: 
 
   return (
     <div className="matchup">
-      <DraftBoard matchup={matchup} onChange={setMatchup} gameData={gameData} />
+      <DraftBoard
+        matchup={matchup}
+        onChange={setMatchup}
+        gameData={gameData}
+        compTargets={compTargets}
+        proPicks={proPicks}
+      />
       <div className="draft-actions">
         <button
           type="button"

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "target-001",
+    "enabled": true,
+    "name": "Frontline",
+    "tags": ["tank"],
+    "min": 1,
+    "notes": "Someone to stand in front and soak damage."
+  },
+  {
+    "id": "target-002",
+    "enabled": true,
+    "name": "Engage",
+    "tags": ["engage"],
+    "min": 1,
+    "notes": "A way to start fights on your terms."
+  },
+  {
+    "id": "target-003",
+    "enabled": true,
+    "name": "Heavy CC",
+    "tags": ["heavy_cc"],
+    "min": 2,
+    "notes": "Lockdown to follow up engage or peel divers."
+  },
+  {
+    "id": "target-004",
+    "enabled": true,
+    "name": "Magic damage",
+    "tags": ["ap", "hybrid"],
+    "min": 1,
+    "notes": "Without it, the enemy stacks armor and ignores half the game."
+  },
+  {
+    "id": "target-005",
+    "enabled": true,
+    "name": "Physical damage",
+    "tags": ["ad", "hybrid"],
+    "min": 1,
+    "notes": ""
+  }
+]

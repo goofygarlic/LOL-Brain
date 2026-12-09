@@ -1,6 +1,7 @@
 /** The core is pure TypeScript with no I/O, shared by the server and the web app. */
 export * from "./champions";
 export * from "./columns";
+export * from "./compGaps";
 export * from "./condition";
 export * from "./csv";
 export * from "./draft";

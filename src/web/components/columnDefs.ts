@@ -145,5 +145,8 @@ function parseNumber(field: string, raw: unknown): number | null {
   const n = Number(text);
   if (text === "" || Number.isNaN(n)) return field === "difficulty" ? null : 0;
   const whole = Math.round(n);
-  return field === "difficulty" ? Math.min(5, Math.max(1, whole)) : whole;
+  if (field === "difficulty") return Math.min(5, Math.max(1, whole));
+  // A comp target can ask for at most a full team of five.
+  if (field === "min") return Math.min(5, Math.max(0, whole));
+  return whole;
 }

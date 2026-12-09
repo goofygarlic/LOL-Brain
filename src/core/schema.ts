@@ -66,10 +66,25 @@ export const matchupNoteSchema = z.object({
   status: z.enum(["mine", "draft"]).default("mine"),
 });
 
+/**
+ * What a complete team comp needs, e.g. "Heavy CC: at least 2". A champion
+ * counts toward a target if it has any of the target's tags.
+ */
+export const compTargetSchema = z.object({
+  id,
+  enabled: z.boolean().default(true),
+  name: text,
+  tags: z.array(z.enum(MANUAL_TAGS)).default([]),
+  /** 0 means the target is never a gap. */
+  min: z.number().int().min(0).max(5).default(1),
+  notes: text,
+});
+
 export type ChampionTagRow = z.infer<typeof championTagRowSchema>;
 export type ItemSet = z.infer<typeof itemSetSchema>;
 export type BuildRule = z.infer<typeof buildRuleSchema>;
 export type MatchupNote = z.infer<typeof matchupNoteSchema>;
+export type CompTarget = z.infer<typeof compTargetSchema>;
 
 /** Registry of every editable table. Adding a table starts here. */
 export const TABLES = {
@@ -77,6 +92,7 @@ export const TABLES = {
   itemSets: z.array(itemSetSchema),
   buildRules: z.array(buildRuleSchema),
   matchupNotes: z.array(matchupNoteSchema),
+  compTargets: z.array(compTargetSchema),
 } as const;
 
 export type TableName = keyof typeof TABLES;

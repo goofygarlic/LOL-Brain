@@ -1,4 +1,4 @@
-import type { ProSnapshot, StaticData, TableName, TableRows } from "../core";
+import type { ProSnapshot, ProTimelines, StaticData, TableName, TableRows } from "../core";
 
 /** Thin, typed wrappers over the local server's HTTP API. */
 
@@ -22,10 +22,14 @@ export const api = {
       body: JSON.stringify(rows),
     }),
   proGames: () => request<ProSnapshot | null>("/api/pro"),
+  proTimelines: () => request<ProTimelines>("/api/pro/timelines"),
   syncProGames: () =>
-    request<{ snapshot: ProSnapshot; skippedGames: string[] }>("/api/pro/sync", {
-      method: "POST",
-    }),
+    request<{ snapshot: ProSnapshot; skippedGames: string[]; missingBuildOrders: string[] }>(
+      "/api/pro/sync",
+      {
+        method: "POST",
+      },
+    ),
 };
 
 export function championIconUrl(version: string, image: string): string {

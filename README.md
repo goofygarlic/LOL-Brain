@@ -59,7 +59,7 @@ Your tables live in `data/` as plain JSON files (one per table), and the Data Dr
 
 The Pro builds screen downloads every Worlds 2026 Main Event game from [Leaguepedia](https://lol.fandom.com) when you press **Sync**, and saves it to `data/proGames.json`. It never contacts Leaguepedia on its own, and allows at most one sync per minute (`PRO_SYNC_COOLDOWN_MS` in `src/core/proGames.ts`). Pick a champion and type a condition (the same language as build rules) to see what pros finished with in matching games, then **Save as item set** to add the suggestion to your Item sets for review.
 
-Leaguepedia records each player's final inventory, not the order items were bought, so suggestions rank items by how often they show up. To add other events, edit `DEFAULT_PRO_EVENTS` in `src/core/proGames.ts`.
+Final items come from Leaguepedia's scoreboards. Build order, starting items and items sold (such as a Doran's item or Cull) come from Riot's game timelines, which Leaguepedia keeps for most pro games. Sync downloads each game's timeline once, keeps only the purchases and sales in `data/proTimelines.json`, and never downloads that game again. Click a game to see its build order and every visit to the shop. To add other events, edit `DEFAULT_PRO_EVENTS` in `src/core/proGames.ts`.
 
 ## Development
 

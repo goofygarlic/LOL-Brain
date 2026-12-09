@@ -6,7 +6,7 @@ import path from "node:path";
 import { createApi } from "./app";
 import { DataDragon } from "./dataDragon";
 import { Leaguepedia } from "./leaguepedia";
-import { ProGameStore } from "./proGameStore";
+import { ProGameStore, ProTimelineStore } from "./proGameStore";
 import { TableStore } from "./tableStore";
 
 const root = process.cwd();
@@ -21,6 +21,7 @@ app.route(
     store: new TableStore(dataDir, path.join(root, "seed")),
     dataDragon: new DataDragon(path.join(dataDir, "ddragon")),
     proGames: new ProGameStore(path.join(dataDir, "proGames.json")),
+    proTimelines: new ProTimelineStore(path.join(dataDir, "proTimelines.json")),
     leaguepedia: new Leaguepedia(),
   }),
 );

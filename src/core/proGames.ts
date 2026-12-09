@@ -71,6 +71,9 @@ export const proGameSchema = z.object({
   patch: z.string(),
   /** ISO 8601, UTC. */
   playedAt: z.string(),
+  /** Leaguepedia pages holding Riot's stats and timeline for the game; "" when there are none. */
+  statsPage: z.string().default(""),
+  timelinePage: z.string().default(""),
   blue: proTeamSchema,
   red: proTeamSchema,
 });

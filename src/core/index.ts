@@ -10,6 +10,7 @@ export * from "./notes";
 export * from "./positions";
 export * from "./proBuilds";
 export * from "./proGames";
+export * from "./proTimelines";
 export * from "./rules";
 export * from "./schema";
 export * from "./tags";

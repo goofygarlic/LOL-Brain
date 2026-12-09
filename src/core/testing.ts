@@ -1,5 +1,6 @@
 import { ChampionRegistry, type StaticChampion, type StaticItem } from "./champions";
 import { POSITIONS } from "./positions";
+import type { ItemLookup } from "./proBuilds";
 import type { ProGame } from "./proGames";
 import type { ManualTag } from "./tags";
 
@@ -58,11 +59,17 @@ export const TEST_ITEMS: StaticItem[] = [
   item("1038", "B. F. Sword", 1300, ["Damage"], ["3031"]),
   item("1055", "Doran's Blade", 450, ["Damage", "Lane"]),
   item("2003", "Health Potion", 50, ["Consumable"]),
+  item("1083", "Cull", 450, ["Damage", "LifeSteal", "Lane"]),
 ];
 
 export function testFindItem(name: string): StaticItem | undefined {
   return TEST_ITEMS.find((i) => i.name.toLowerCase() === name.toLowerCase());
 }
+
+export const testItems: ItemLookup = {
+  byName: testFindItem,
+  byId: (id) => TEST_ITEMS.find((i) => i.id === id),
+};
 
 /** Five champions per side, in lane order: top, jungle, mid, bot, support. */
 export function testProGame(
@@ -93,6 +100,8 @@ export function testProGame(
     event: "Test Worlds",
     patch: "26.20",
     playedAt: "2026-10-20T08:00:00.000Z",
+    statsPage: "",
+    timelinePage: "",
     blue: team("Blue Team", blue, blueWon),
     red: team("Red Team", red, !blueWon),
   };

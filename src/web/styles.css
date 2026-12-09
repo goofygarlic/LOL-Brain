@@ -401,6 +401,36 @@ code {
   text-overflow: ellipsis;
 }
 
+/* Damage type colours: AP magic violet, AD physical orange, hybrid both. */
+:root {
+  --damage-ap: #9d7bf5;
+  --damage-ad: #f08a3c;
+}
+
+.damage-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: #fff;
+  vertical-align: 1px;
+}
+
+.damage-badge[data-damage="ap"] {
+  background: var(--damage-ap);
+}
+
+.damage-badge[data-damage="ad"] {
+  background: var(--damage-ad);
+}
+
+.damage-badge[data-damage="hybrid"] {
+  background: linear-gradient(90deg, var(--damage-ad), var(--damage-ap));
+}
+
 /* The bot lane duo, boxed off from the rest of the team. */
 .bot-duo {
   position: relative;
@@ -632,6 +662,20 @@ code {
 
 .comp-bar {
   padding: 3px 0;
+}
+
+/* Damage rows lead the table in bold, with a rule before the other tags. */
+.comp-compare tr[data-damage] th {
+  font-weight: 700;
+}
+
+.comp-compare tr.comp-damage-last > * {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.comp-compare tr.comp-damage-last + tr > * {
+  padding-top: 6px;
 }
 
 .comp-bar.blue {

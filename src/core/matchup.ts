@@ -3,8 +3,17 @@ import { type ChampionKey, type ChampionRegistry } from "./champions";
 import type { EvaluationContext } from "./condition";
 import type { CompTag } from "./tags";
 
+/**
+ * Blue side picks first and sits bottom-left on the map; red is top-right.
+ * (Not the same as a rule condition's Side, which is "ally" or "enemy".)
+ */
+export const MAP_SIDES = ["blue", "red"] as const;
+export type MapSide = (typeof MAP_SIDES)[number];
+
 /** What you enter on the matchup screen (later: what champ select detects). */
 export const matchupSchema = z.object({
+  /** Which side your team is on. Saved matchups from before the draft board default to blue. */
+  side: z.enum(MAP_SIDES).default("blue"),
   myChampion: z.string().default(""),
   mySupport: z.string().default(""),
   enemyAdc: z.string().default(""),

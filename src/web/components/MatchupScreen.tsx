@@ -10,12 +10,10 @@ import {
   matchupSchema,
   type RuleMatch,
   selectItemSets,
-  TAG_LABELS,
-  tagCounts,
 } from "../../core";
 import type { GameData } from "../gameData";
 import { useLocalStorage } from "../hooks/useLocalStorage";
-import { ChampionNameList, ChampionPicker } from "./ChampionPicker";
+import { DraftBoard } from "./DraftBoard";
 import { ItemRow } from "./ItemRow";
 import { NoteCard } from "./NoteCard";
 
@@ -26,20 +24,9 @@ interface Props {
   matchupNotes: readonly MatchupNote[];
 }
 
-type SlotField = "myChampion" | "mySupport" | "enemyAdc" | "enemySupport";
-
-const BOT_LANE: { field: SlotField; label: string }[] = [
-  { field: "myChampion", label: "You" },
-  { field: "mySupport", label: "Your support" },
-  { field: "enemyAdc", label: "Enemy ADC" },
-  { field: "enemySupport", label: "Enemy support" },
-];
-
-const OTHER_ROLES = ["Top", "Jungle", "Mid"];
-
 /**
- * Enter the bot lane and the rest of the enemy team; see the item set your
- * rules pick and every matchup note that applies. Updates as you type.
+ * Lay out both teams on the draft board; see the item set your rules pick
+ * and every matchup note that applies. Updates with every pick.
  */
 export function MatchupScreen({ gameData, itemSets, buildRules, matchupNotes }: Props) {
   const [matchup, setMatchup] = useLocalStorage<Matchup>(
@@ -47,16 +34,7 @@ export function MatchupScreen({ gameData, itemSets, buildRules, matchupNotes }: 
     EMPTY_MATCHUP,
     (value) => matchupSchema.parse(value),
   );
-  const update = (patch: Partial<Matchup>) => {
-    setMatchup({ ...matchup, ...patch });
-  };
-  const setListEntry = (list: "otherEnemies" | "otherAllies", index: number, value: string) => {
-    // Build a dense array so unfilled roles are "" rather than holes.
-    const next = OTHER_ROLES.map((_, i) => (i === index ? value : (matchup[list][i] ?? "")));
-    update({ [list]: next });
-  };
-
-  const { outcome, notes, enemyTags } = useMemo(() => {
+  const { outcome, notes } = useMemo(() => {
     const ctx = buildEvaluationContext(matchup, gameData.registry);
     return {
       outcome: selectItemSets(buildRules, itemSets, ctx),
@@ -70,73 +48,24 @@ export function MatchupScreen({ gameData, itemSets, buildRules, matchupNotes }: 
         },
         (name) => gameData.registry.keyOf(name),
       ),
-      enemyTags: [...tagCounts(ctx.teams.enemy, ctx.tagsOf)].sort((a, b) => b[1] - a[1]),
     };
   }, [matchup, gameData, buildRules, itemSets, matchupNotes]);
 
   return (
     <div className="matchup">
-      <ChampionNameList gameData={gameData} />
-
-      <section className="pickers" aria-label="Matchup">
-        <div className="lane">
-          {BOT_LANE.map(({ field, label }) => (
-            <ChampionPicker
-              key={field}
-              label={label}
-              value={matchup[field]}
-              gameData={gameData}
-              onChange={(value) => {
-                update({ [field]: value });
-              }}
-            />
-          ))}
-        </div>
-        <details className="rest-of-teams">
-          <summary>Rest of both teams</summary>
-          <div className="lane">
-            {OTHER_ROLES.map((role, i) => (
-              <ChampionPicker
-                key={`enemy-${role}`}
-                label={`Enemy ${role.toLowerCase()}`}
-                value={matchup.otherEnemies[i] ?? ""}
-                gameData={gameData}
-                onChange={(value) => {
-                  setListEntry("otherEnemies", i, value);
-                }}
-              />
-            ))}
-          </div>
-          <div className="lane">
-            {OTHER_ROLES.map((role, i) => (
-              <ChampionPicker
-                key={`ally-${role}`}
-                label={`Your ${role.toLowerCase()}`}
-                value={matchup.otherAllies[i] ?? ""}
-                gameData={gameData}
-                onChange={(value) => {
-                  setListEntry("otherAllies", i, value);
-                }}
-              />
-            ))}
-          </div>
-        </details>
-        <div className="comp-tags" aria-label="Enemy comp">
-          {enemyTags.map(([tag, count]) => (
-            <span key={tag} className="chip">
-              {TAG_LABELS[tag]} × {count}
-            </span>
-          ))}
-          <button
-            className="link"
-            onClick={() => {
-              setMatchup(EMPTY_MATCHUP);
-            }}
-          >
-            Clear
-          </button>
-        </div>
-      </section>
+      <DraftBoard matchup={matchup} onChange={setMatchup} gameData={gameData} />
+      <div className="draft-actions">
+        <button
+          type="button"
+          className="link"
+          onClick={() => {
+            // Keep the side you play on; only the picks are cleared.
+            setMatchup({ ...EMPTY_MATCHUP, side: matchup.side });
+          }}
+        >
+          Clear board
+        </button>
+      </div>
 
       <div className="results">
         <section aria-labelledby="build-heading">

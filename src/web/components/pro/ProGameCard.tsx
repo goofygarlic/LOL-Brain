@@ -93,7 +93,8 @@ export function ProGameCard({ game, gameData }: { game: ProBuildGame; gameData: 
           </div>
         ) : (
           <p className="muted pro-game-detail">
-            Leaguepedia has no timeline for this game, so only final items are known.
+            No build order for this game yet, so only final items are known. The next sync tries
+            again.
           </p>
         )}
       </details>

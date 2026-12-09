@@ -188,6 +188,41 @@ describe("Leaguepedia timelines", () => {
     expect(saved).toEqual([["A"]]);
   });
 
+  it("follows the wiki's continuation when an answer is cut short", async () => {
+    const urls: string[] = [];
+    // A real answer stops sending page text once it passes the wiki's size cap.
+    const first = () =>
+      Response.json({
+        continue: { rvcontinue: "123|456", continue: "||" },
+        query: {
+          pages: [
+            page("V5 data:A", stats),
+            page("V5 data:A/Timeline", timeline),
+            { title: "V5 data:B" },
+            { title: "V5 data:B/Timeline" },
+          ],
+        },
+      });
+    const rest = () =>
+      Response.json({
+        query: {
+          pages: [
+            { title: "V5 data:A" },
+            { title: "V5 data:A/Timeline" },
+            page("V5 data:B", stats),
+            page("V5 data:B/Timeline", timeline),
+          ],
+        },
+      });
+    const client = new Leaguepedia({ ...quiet, fetchImpl: fakeFetch([first, rest], urls) });
+
+    const result = await client.timelines([game("A"), game("B")]);
+
+    expect(Object.keys(result.timelines)).toEqual(["A", "B"]);
+    expect(result.missing).toEqual([]);
+    expect(new URL(urls[1] as string).searchParams.get("rvcontinue")).toBe("123|456");
+  });
+
   it("maps renamed titles back to the ones asked for", async () => {
     const answer = () =>
       Response.json({

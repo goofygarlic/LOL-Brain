@@ -3,7 +3,13 @@
  *
  * Manual tags are set by you in the Champion tags table. Range tags are
  * derived automatically from each champion's attack range in Data Dragon.
+ *
+ * Damage tags record which stat a champion builds: `ap`, `ad`, or `hybrid`
+ * for champions such as Kai'Sa who can build either way. Each champion gets
+ * exactly one of the three.
  */
+export const DAMAGE_TAGS = ["ap", "ad", "hybrid"] as const;
+
 export const MANUAL_TAGS = [
   "assassin",
   "tank",
@@ -13,6 +19,7 @@ export const MANUAL_TAGS = [
   "healing",
   "shielding",
   "burst",
+  ...DAMAGE_TAGS,
 ] as const;
 
 export const RANGE_TAGS = ["ranged", "melee"] as const;
@@ -20,6 +27,7 @@ export const RANGE_TAGS = ["ranged", "melee"] as const;
 export const ALL_TAGS = [...MANUAL_TAGS, ...RANGE_TAGS] as const;
 
 export type ManualTag = (typeof MANUAL_TAGS)[number];
+export type DamageTag = (typeof DAMAGE_TAGS)[number];
 export type RangeTag = (typeof RANGE_TAGS)[number];
 export type CompTag = (typeof ALL_TAGS)[number];
 
@@ -33,6 +41,9 @@ export const TAG_LABELS: Record<CompTag, string> = {
   healing: "Healing",
   shielding: "Shielding",
   burst: "Burst damage",
+  ap: "AP",
+  ad: "AD",
+  hybrid: "Hybrid",
   ranged: "Ranged",
   melee: "Melee",
 };
@@ -50,4 +61,8 @@ export function isCompTag(value: string): value is CompTag {
 
 export function isManualTag(value: string): value is ManualTag {
   return (MANUAL_TAGS as readonly string[]).includes(value);
+}
+
+export function isDamageTag(value: string): value is DamageTag {
+  return (DAMAGE_TAGS as readonly string[]).includes(value);
 }

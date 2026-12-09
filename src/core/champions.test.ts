@@ -23,14 +23,16 @@ describe("ChampionRegistry", () => {
   });
 
   it("derives ranged and melee from attack range", () => {
-    expect(registry.tagsOf("Caitlyn")).toEqual(new Set(["ranged"]));
+    expect(registry.tagsOf("Ezreal")).toEqual(new Set(["ranged"]));
     expect(registry.tagsOf("Zed").has("melee")).toBe(true);
     // Thresh has 450 range and counts as ranged.
     expect(registry.tagsOf("Thresh").has("ranged")).toBe(true);
   });
 
   it("merges manual tags with the automatic range tag", () => {
-    expect(registry.tagsOf("Malphite")).toEqual(new Set(["tank", "engage", "heavy_cc", "melee"]));
+    expect(registry.tagsOf("Malphite")).toEqual(
+      new Set(["tank", "engage", "heavy_cc", "ap", "melee"]),
+    );
   });
 
   it("lists each champion once, sorted by name", () => {

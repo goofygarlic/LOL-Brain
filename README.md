@@ -49,7 +49,7 @@ A build rule's condition is a short expression checked against the matchup:
 | `enemy_adc == "Miss Fortune"`                          | Quote names with spaces                         |
 | `enemy.count(heavy_cc) >= 2 and not enemy.has(Soraka)` | Combine with `and`, `or`, `not` and parentheses |
 
-Tags: `assassin`, `tank`, `heavy_cc`, `poke`, `engage`, `healing`, `shielding`, `burst`, `ranged`, `melee`. Comparisons: `>=`, `>`, `<=`, `<`, `==`, `!=`. Slots: `my_champion`, `my_support`, `enemy_adc`, `enemy_support`. Keywords and champion names are not case-sensitive, and `Kai'Sa`, `Kaisa` and `kaisa` all work.
+Tags: `assassin`, `tank`, `heavy_cc`, `poke`, `engage`, `healing`, `shielding`, `burst`, `ap`, `ad`, `hybrid`, `ranged`, `melee`. Comparisons: `>=`, `>`, `<=`, `<`, `==`, `!=`. Slots: `my_champion`, `my_support`, `enemy_adc`, `enemy_support`. Keywords and champion names are not case-sensitive, and `Kai'Sa`, `Kaisa` and `kaisa` all work.
 
 ## Your data
 

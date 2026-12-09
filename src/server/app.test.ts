@@ -2,22 +2,43 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { createApi } from "./app";
-import type { StaticData } from "../core";
+import type { ProSnapshot, StaticData } from "../core";
+import { testProGame } from "../core/testing";
+import type { Leaguepedia } from "./leaguepedia";
+import { ProGameStore } from "./proGameStore";
 import { TableStore } from "./tableStore";
 
 const staticData: StaticData = { version: "1.0.1", champions: [], items: [] };
+
+const snapshot: ProSnapshot = {
+  syncedAt: "2026-12-09T00:00:00.000Z",
+  events: [{ label: "Test", overviewPage: "Test/Main Event" }],
+  games: [
+    testProGame("g1", {
+      blue: ["Malphite", "Zed", "Xerath", "Kai'Sa", "Lulu"],
+      red: ["Soraka", "Draven", "Ezreal", "Caitlyn", "Karma"],
+    }),
+  ],
+};
 
 describe("API", () => {
   let dataDir: string;
   let seedDir: string;
   let api: ReturnType<typeof createApi>;
+  let sync: Leaguepedia["sync"];
+  let clock: Date;
 
   beforeEach(async () => {
     dataDir = await mkdtemp(path.join(tmpdir(), "lol-brain-data-"));
     seedDir = await mkdtemp(path.join(tmpdir(), "lol-brain-seed-"));
+    clock = new Date("2026-12-09T00:00:00.000Z"); // the moment the test snapshot was synced
+    sync = () => Promise.resolve({ snapshot, skippedGames: [] });
     api = createApi({
       store: new TableStore(dataDir, seedDir),
       dataDragon: { get: () => Promise.resolve(staticData) },
+      proGames: new ProGameStore(path.join(dataDir, "proGames.json")),
+      leaguepedia: { sync: (...args) => sync(...args) },
+      now: () => clock,
     });
   });
 
@@ -80,5 +101,65 @@ describe("API", () => {
 
   it("returns 404 for unknown tables", async () => {
     expect((await api.request("/tables/nope")).status).toBe(404);
+  });
+
+  describe("pro games", () => {
+    it("returns null before the first sync", async () => {
+      expect(await (await api.request("/pro")).json()).toBeNull();
+    });
+
+    it("syncs from Leaguepedia, saves the games and serves them", async () => {
+      const response = await api.request("/pro/sync", { method: "POST" });
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({ snapshot, skippedGames: [] });
+      expect(await (await api.request("/pro")).json()).toEqual(snapshot);
+      expect(await readFile(path.join(dataDir, "proGames.json"), "utf8")).toContain("Kai'Sa");
+    });
+
+    it("refuses to sync again within the cooldown, without calling Leaguepedia", async () => {
+      await api.request("/pro/sync", { method: "POST" });
+      let calls = 0;
+      sync = () => {
+        calls++;
+        return Promise.resolve({ snapshot, skippedGames: [] });
+      };
+
+      clock = new Date("2026-12-09T00:00:59.000Z");
+      const refused = await api.request("/pro/sync", { method: "POST" });
+      expect(refused.status).toBe(429);
+      expect(await refused.json()).toMatchObject({ nextSyncAt: "2026-12-09T00:01:00.000Z" });
+      expect(calls).toBe(0);
+
+      clock = new Date("2026-12-09T00:01:00.000Z");
+      expect((await api.request("/pro/sync", { method: "POST" })).status).toBe(200);
+      expect(calls).toBe(1);
+    });
+
+    it("keeps the last good sync when Leaguepedia fails", async () => {
+      await api.request("/pro/sync", { method: "POST" });
+      clock = new Date("2026-12-09T00:01:00.000Z");
+      sync = () => Promise.reject(new Error("Leaguepedia answered 500"));
+      const response = await api.request("/pro/sync", { method: "POST" });
+      expect(response.status).toBe(502);
+      expect(await response.json()).toEqual({ error: "Leaguepedia answered 500" });
+      expect(await (await api.request("/pro")).json()).toEqual(snapshot);
+    });
+
+    it("refuses a second sync while one is running", async () => {
+      type SyncResult = Awaited<ReturnType<Leaguepedia["sync"]>>;
+      let markStarted: () => void = () => undefined;
+      let finish: (value: SyncResult) => void = () => undefined;
+      const started = new Promise<void>((resolve) => (markStarted = resolve));
+      sync = () => {
+        markStarted();
+        return new Promise<SyncResult>((resolve) => (finish = resolve));
+      };
+      const first = api.request("/pro/sync", { method: "POST" });
+      await started; // the first sync is now talking to Leaguepedia
+      const second = await api.request("/pro/sync", { method: "POST" });
+      expect(second.status).toBe(409);
+      finish({ snapshot, skippedGames: [] });
+      expect((await first).status).toBe(200);
+    });
   });
 });

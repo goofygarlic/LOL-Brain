@@ -1,4 +1,4 @@
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { compareVersions, DataDragon } from "./dataDragon";
@@ -23,7 +23,7 @@ const item = (name: string, extra: object = {}) => ({
 });
 const itemJson = {
   data: {
-    "3031": item("Infinity Edge"),
+    "3031": item("Infinity Edge", { tags: ["CriticalStrike", "Damage"] }),
     "6672": item("Kraken Slayer"),
     "226672": item("Kraken Slayer"), // duplicate entry, as Data Dragon sometimes ships
     "3599": item("Kalista's Black Spear", { requiredChampion: "Kalista" }),
@@ -70,6 +70,35 @@ describe("DataDragon", () => {
       ["Zed", 125],
     ]);
     expect(data.items.map((i) => i.name)).toEqual(["Infinity Edge", "Kraken Slayer"]);
+  });
+
+  it("keeps the tags and build path used to tell finished items from components", async () => {
+    const data = await new DataDragon(cacheDir, online(), () => undefined).get();
+    expect(data.items[0]).toMatchObject({ tags: ["CriticalStrike", "Damage"], into: [] });
+  });
+
+  // A cache written before items had tags, as the first prototype saved it.
+  const writeOldCache = () =>
+    writeFile(
+      path.join(cacheDir, "15.24.1.json"),
+      JSON.stringify({
+        version: "15.24.1",
+        champions: [],
+        items: [{ id: "3031", name: "Infinity Edge", image: "3031.png", gold: 3450 }],
+      }),
+    );
+
+  it("downloads again when the cache is in an older format", async () => {
+    await writeOldCache();
+    const data = await new DataDragon(cacheDir, online(), () => undefined).get();
+    expect(data.items[0]?.tags).toEqual(["CriticalStrike", "Damage"]);
+  });
+
+  it("still uses an older-format cache when offline", async () => {
+    await writeOldCache();
+    const data = await new DataDragon(cacheDir, offline, () => undefined).get();
+    expect(data.items[0]).toMatchObject({ name: "Infinity Edge", tags: [], into: [] });
+    expect(data).not.toHaveProperty("format");
   });
 
   it("uses the cache instead of downloading the same patch twice", async () => {

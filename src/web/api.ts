@@ -1,4 +1,4 @@
-import type { StaticData, TableName, TableRows } from "../core";
+import type { ProSnapshot, StaticData, TableName, TableRows } from "../core";
 
 /** Thin, typed wrappers over the local server's HTTP API. */
 
@@ -20,6 +20,11 @@ export const api = {
       method: "PUT",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(rows),
+    }),
+  proGames: () => request<ProSnapshot | null>("/api/pro"),
+  syncProGames: () =>
+    request<{ snapshot: ProSnapshot; skippedGames: string[] }>("/api/pro/sync", {
+      method: "POST",
     }),
 };
 

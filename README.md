@@ -22,16 +22,16 @@ npm start
 
 Then open <http://localhost:5174>.
 
-
 ## Using it
 
-| Screen        | What it is for                                                                                      |
-| ------------- | --------------------------------------------------------------------------------------------------- |
-| Matchup       | Type the champions in. Results update as you type and the matchup is remembered across reloads.     |
-| Item sets     | Named builds. Item cells are lists separated by `\|`, for example `Doran's Blade \| Health Potion`. |
-| Build rules   | When to show which item set. Highest priority wins; ties keep table order.                          |
-| Matchup notes | Your lane plans. Leave a champion column blank to mean "any".                                       |
-| Champion tags | Your comp labels for each champion. Ranged and Melee are added automatically from attack range.     |
+| Screen        | What it is for                                                                                        |
+| ------------- | ----------------------------------------------------------------------------------------------------- |
+| Matchup       | Type the champions in. Results update as you type and the matchup is remembered across reloads.       |
+| Pro builds    | What pro ADCs built at Worlds 2026, filtered by any rule condition. Save a suggestion as an item set. |
+| Item sets     | Named builds. Item cells are lists separated by `\|`, for example `Doran's Blade \| Health Potion`.   |
+| Build rules   | When to show which item set. Highest priority wins; ties keep table order.                            |
+| Matchup notes | Your lane plans. Leave a champion column blank to mean "any".                                         |
+| Champion tags | Your comp labels for each champion. Ranged and Melee are added automatically from attack range.       |
 
 Every grid supports sorting, filtering, search, adding and deleting rows, and CSV import and export (for Excel or Google Sheets). Edits save automatically. Cells with a problem, like an unknown champion or a typo in a rule, turn red; hover to see why.
 
@@ -54,6 +54,12 @@ Tags: `assassin`, `tank`, `heavy_cc`, `poke`, `engage`, `healing`, `shielding`, 
 ## Your data
 
 Your tables live in `data/` as plain JSON files (one per table), and the Data Dragon cache lives in `data/ddragon/`. The folder is git-ignored so personal notes never end up on GitHub by accident; back it up or export CSVs if you want copies. On first run each table is copied from the examples in `seed/`.
+
+### Pro builds
+
+The Pro builds screen downloads every Worlds 2026 Main Event game from [Leaguepedia](https://lol.fandom.com) when you press **Sync**, and saves it to `data/proGames.json`. It never contacts Leaguepedia on its own, and allows at most one sync per minute (`PRO_SYNC_COOLDOWN_MS` in `src/core/proGames.ts`). Pick a champion and type a condition (the same language as build rules) to see what pros finished with in matching games, then **Save as item set** to add the suggestion to your Item sets for review.
+
+Leaguepedia records each player's final inventory, not the order items were bought, so suggestions rank items by how often they show up. To add other events, edit `DEFAULT_PRO_EVENTS` in `src/core/proGames.ts`.
 
 ## Development
 

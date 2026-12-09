@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { StaticData } from "../core";
 import { api } from "./api";
 import { MatchupScreen } from "./components/MatchupScreen";
+import { ProBuildsScreen } from "./components/ProBuildsScreen";
 import { TableEditor } from "./components/TableEditor";
 import { buildGameData } from "./gameData";
 import { useLocalStorage } from "./hooks/useLocalStorage";
@@ -9,6 +10,7 @@ import { useTable } from "./hooks/useTable";
 
 const TABS = [
   { id: "matchup", label: "Matchup" },
+  { id: "proBuilds", label: "Pro builds" },
   { id: "itemSets", label: "Item sets" },
   { id: "buildRules", label: "Build rules" },
   { id: "matchupNotes", label: "Matchup notes" },
@@ -56,7 +58,7 @@ export function App() {
   );
 
   // One case per table keeps each editor's row type exact.
-  const renderEditor = (table: Exclude<TabId, "matchup">) => {
+  const renderEditor = (table: Exclude<TabId, "matchup" | "proBuilds">) => {
     if (!gameData) return null;
     const common = { gameData, itemSetNames };
     switch (table) {
@@ -95,17 +97,22 @@ export function App() {
       <main className="app-main">
         {staticError && <p className="banner error">Could not load champion data: {staticError}</p>}
         {!gameData && !staticError && <p className="muted">Loading champion data…</p>}
-        {gameData &&
-          (tab === "matchup" ? (
-            <MatchupScreen
-              gameData={gameData}
-              itemSets={tables.itemSets.rows}
-              buildRules={tables.buildRules.rows}
-              matchupNotes={tables.matchupNotes.rows}
-            />
-          ) : (
-            renderEditor(tab)
-          ))}
+        {gameData && tab === "matchup" && (
+          <MatchupScreen
+            gameData={gameData}
+            itemSets={tables.itemSets.rows}
+            buildRules={tables.buildRules.rows}
+            matchupNotes={tables.matchupNotes.rows}
+          />
+        )}
+        {gameData && tab === "proBuilds" && (
+          <ProBuildsScreen
+            gameData={gameData}
+            buildRules={tables.buildRules.rows}
+            itemSets={tables.itemSets}
+          />
+        )}
+        {gameData && tab !== "matchup" && tab !== "proBuilds" && renderEditor(tab)}
       </main>
     </div>
   );

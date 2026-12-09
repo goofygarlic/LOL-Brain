@@ -5,6 +5,8 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { createApi } from "./app";
 import { DataDragon } from "./dataDragon";
+import { Leaguepedia } from "./leaguepedia";
+import { ProGameStore } from "./proGameStore";
 import { TableStore } from "./tableStore";
 
 const root = process.cwd();
@@ -18,6 +20,8 @@ app.route(
   createApi({
     store: new TableStore(dataDir, path.join(root, "seed")),
     dataDragon: new DataDragon(path.join(dataDir, "ddragon")),
+    proGames: new ProGameStore(path.join(dataDir, "proGames.json")),
+    leaguepedia: new Leaguepedia(),
   }),
 );
 

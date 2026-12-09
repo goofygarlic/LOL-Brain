@@ -2,6 +2,7 @@ import type { ColDef, ValueGetterParams, ValueParserParams } from "ag-grid-commu
 import {
   type ColumnSpec,
   COLUMNS,
+  damageFirst,
   isManualTag,
   joinList,
   MANUAL_TAGS,
@@ -40,8 +41,10 @@ function baseColumn(spec: ColumnSpec): ColDef<Row> {
       return {
         colId: spec.field,
         headerName: spec.header,
-        valueGetter: (p: ValueGetterParams<Row>) =>
-          joinList((p.data?.[spec.field] ?? []) as string[]),
+        valueGetter: (p: ValueGetterParams<Row>) => {
+          const list = (p.data?.[spec.field] ?? []) as string[];
+          return joinList(spec.field === "tags" ? damageFirst(list) : list);
+        },
         valueParser: (p: ValueParserParams<Row>) =>
           spec.field === "tags" ? parseTags(p.newValue) : splitList(p.newValue),
         headerTooltip:
@@ -134,7 +137,7 @@ function withValidation(col: ColDef<Row>, validate: Validator | undefined): ColD
 /** Accepts "Heavy CC", "heavy-cc" or "heavy_cc"; drops anything that is not a known tag. */
 export function parseTags(input: string): string[] {
   const tags = splitList(input).map((t) => t.toLowerCase().replace(/[\s-]+/g, "_"));
-  return [...new Set(tags.filter(isManualTag))];
+  return damageFirst(new Set(tags.filter(isManualTag)));
 }
 
 function parseNumber(field: string, raw: unknown): number | null {

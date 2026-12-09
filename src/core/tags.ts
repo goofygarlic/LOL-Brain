@@ -66,3 +66,12 @@ export function isManualTag(value: string): value is ManualTag {
 export function isDamageTag(value: string): value is DamageTag {
   return (DAMAGE_TAGS as readonly string[]).includes(value);
 }
+
+/**
+ * Orders tags for display with the damage type first, since it is the first
+ * thing to check when deciding what to build. Other tags keep their order.
+ */
+export function damageFirst<T extends string>(tags: Iterable<T>): T[] {
+  const list = [...tags];
+  return [...list.filter((t) => isDamageTag(t)), ...list.filter((t) => !isDamageTag(t))];
+}

@@ -5,6 +5,8 @@ import {
   clearSlot,
   clickSlot,
   type CompTag,
+  DAMAGE_TAGS,
+  isDamageTag,
   type MapSide,
   MAP_SIDES,
   type Matchup,
@@ -152,9 +154,14 @@ function CompComparison({
   blue: ReadonlyMap<CompTag, number>;
   red: ReadonlyMap<CompTag, number>;
 }) {
-  const rows = [...new Set([...blue.keys(), ...red.keys()])]
-    .map((tag) => ({ tag, blue: blue.get(tag) ?? 0, red: red.get(tag) ?? 0 }))
+  const row = (tag: CompTag) => ({ tag, blue: blue.get(tag) ?? 0, red: red.get(tag) ?? 0 });
+  // Damage types lead in a fixed AP, AD, Hybrid order; the rest follow, most common first.
+  const damageRows = DAMAGE_TAGS.map(row).filter((r) => r.blue + r.red > 0);
+  const otherRows = [...new Set([...blue.keys(), ...red.keys()])]
+    .filter((tag) => !isDamageTag(tag))
+    .map(row)
     .sort((a, b) => b.blue + b.red - (a.blue + a.red));
+  const rows = [...damageRows, ...otherRows];
 
   return (
     <section className="comp-compare" aria-label="Team comps">
@@ -165,7 +172,13 @@ function CompComparison({
         <table>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.tag}>
+              <tr
+                key={row.tag}
+                className={
+                  row === damageRows.at(-1) && otherRows.length > 0 ? "comp-damage-last" : undefined
+                }
+                data-damage={isDamageTag(row.tag) || undefined}
+              >
                 <td className="comp-bar blue">
                   <span className="comp-count">{row.blue || ""}</span>
                   <span
@@ -273,10 +286,12 @@ function DraftSlot({
   const position = positionOf(slot);
   const lane = POSITION_LABELS[position];
   const label = `${slotLabel(slot)} ${lane}${you ? " (you)" : ""}: ${champion?.name ?? (name || "empty")}`;
-  // A few of the champion's own tags, so each card doubles as a quick scouting note.
+  // The damage type as a headline, then a few other tags, so each card doubles as a scouting note.
   const tags = champion
     ? [...gameData.registry.tagsOf(champion.id)].filter((t) => t !== "ranged" && t !== "melee")
     : [];
+  const damage = tags.find(isDamageTag);
+  const otherTags = tags.filter((t) => !isDamageTag(t));
 
   return (
     <button
@@ -316,8 +331,13 @@ function DraftSlot({
         <span className="slot-name">{champion?.name ?? (name || "Empty")}</span>
         {tags.length > 0 && (
           <span className="slot-tags">
-            {tags
-              .slice(0, 3)
+            {damage && (
+              <span className="damage-badge" data-damage={damage}>
+                {TAG_LABELS[damage]}
+              </span>
+            )}
+            {otherTags
+              .slice(0, 2)
               .map((t) => TAG_LABELS[t])
               .join(" · ")}
           </span>

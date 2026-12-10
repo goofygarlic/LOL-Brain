@@ -5,7 +5,7 @@ import { TABLES, type TableName, type TableRows } from "./schema";
  * Column metadata shared by the grid editor and CSV import/export, so a new
  * column is declared once and shows up everywhere.
  */
-export type ColumnKind = "text" | "longText" | "list" | "number" | "boolean" | "champion";
+export type ColumnKind = "text" | "longText" | "list" | "number" | "score" | "boolean" | "champion";
 
 export interface ColumnSpec {
   field: string;
@@ -59,6 +59,15 @@ export const COLUMNS: Record<TableName, readonly ColumnSpec[]> = {
     { field: "name", header: "Name", kind: "text" },
     { field: "tags", header: "Tags", kind: "list" },
     { field: "min", header: "At least", kind: "number" },
+    { field: "notes", header: "Notes", kind: "longText" },
+  ],
+  championPower: [
+    { field: "id", header: "Id", kind: "text", hidden: true },
+    { field: "champion", header: "Champion", kind: "champion" },
+    { field: "lanePriority", header: "Lane priority", kind: "score" },
+    { field: "early", header: "Early", kind: "score" },
+    { field: "mid", header: "Mid", kind: "score" },
+    { field: "late", header: "Late", kind: "score" },
     { field: "notes", header: "Notes", kind: "longText" },
   ],
 };
@@ -132,6 +141,8 @@ function parseCell(cell: string, column: ColumnSpec): unknown {
       return column.field === "tags"
         ? splitList(cell).map((t) => t.toLowerCase())
         : splitList(cell);
+    case "score":
+      return cell === "" ? undefined : Number(cell);
     case "number":
       return cell === "" ? (column.field === "difficulty" ? null : undefined) : Number(cell);
     case "boolean":

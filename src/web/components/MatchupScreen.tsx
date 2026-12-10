@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import {
   type BuildRule,
+  type ChampionPower,
   buildEvaluationContext,
   type CompTarget,
   EMPTY_MATCHUP,
@@ -26,6 +27,7 @@ interface Props {
   buildRules: readonly BuildRule[];
   matchupNotes: readonly MatchupNote[];
   compTargets: readonly CompTarget[];
+  championPower: readonly ChampionPower[];
 }
 
 /**
@@ -38,6 +40,7 @@ export function MatchupScreen({
   buildRules,
   matchupNotes,
   compTargets,
+  championPower,
 }: Props) {
   // Pro picks only break ties between suggestions, so the board works without a sync.
   const { games } = useProGames();
@@ -71,6 +74,7 @@ export function MatchupScreen({
         onChange={setMatchup}
         gameData={gameData}
         compTargets={compTargets}
+        championPower={championPower}
         proPicks={proPicks}
       />
       <div className="draft-actions">

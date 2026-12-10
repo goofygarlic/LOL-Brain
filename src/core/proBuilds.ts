@@ -1,10 +1,16 @@
 import type { ChampionKey, ChampionRegistry, StaticItem } from "./champions";
 import { type Condition, evaluateCondition } from "./condition";
 import { type ItemKind, itemKind } from "./items";
-import { buildEvaluationContext, type Matchup } from "./matchup";
-import { POSITIONS } from "./positions";
+import { buildEvaluationContext, type MapSide, type Matchup } from "./matchup";
+import { POSITIONS, type Position } from "./positions";
 import { matchupFor, perspectivesFor, type ProGame, type ProPerspective } from "./proGames";
-import type { ProTimelines, Purchase, Shopping } from "./proTimelines";
+import type {
+  ProTimeline,
+  ProTimelines,
+  Purchase,
+  Shopping,
+  TimelineParticipant,
+} from "./proTimelines";
 import { type ItemSet, itemSetSchema } from "./schema";
 
 /**
@@ -216,17 +222,35 @@ function shoppingFor(
   timelines: ProTimelines,
   registry: ChampionRegistry,
 ): Shopping | undefined {
-  const participants = timelines[view.game.id]?.participants.filter((p) => p.side === view.side);
-  if (!participants) return undefined;
-  const key = registry.keyOf(view.player.champion);
-  // Match by champion (Riot writes "MonkeyKing" where Leaguepedia writes "Wukong"), falling
-  // back to Riot's player order when the stats page had no champion names.
-  const found =
-    participants.find((p) => p.champion !== "" && registry.keyOf(p.champion) === key) ??
-    participants.find(
-      (p) => p.champion === "" && p.index === POSITIONS.indexOf(view.player.position),
-    );
+  const found = findParticipant(
+    timelines[view.game.id],
+    view.side,
+    view.player.champion,
+    view.player.position,
+    registry,
+  );
   return found && { purchases: found.purchases, sales: found.sales };
+}
+
+/**
+ * A pro player's entry in a game's timeline. Matched by champion (Riot writes
+ * "MonkeyKing" where Leaguepedia writes "Wukong"), falling back to Riot's
+ * player order when the stats page had no champion names.
+ */
+export function findParticipant(
+  timeline: ProTimeline | undefined,
+  side: MapSide,
+  champion: string,
+  position: Position,
+  registry: ChampionRegistry,
+): TimelineParticipant | undefined {
+  const participants = timeline?.participants.filter((p) => p.side === side);
+  if (!participants) return undefined;
+  const key = registry.keyOf(champion);
+  return (
+    participants.find((p) => p.champion !== "" && registry.keyOf(p.champion) === key) ??
+    participants.find((p) => p.champion === "" && p.index === POSITIONS.indexOf(position))
+  );
 }
 
 function firstPurchases(

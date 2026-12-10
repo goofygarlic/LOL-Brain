@@ -3,7 +3,7 @@ import { parseCondition } from "./condition";
 import { itemKind } from "./items";
 import { itemSetFromSummary, proBotChampions, summarizeProBuilds } from "./proBuilds";
 import { matchupFor, nextProSyncAt, perspectivesFor, type ProPerspective } from "./proGames";
-import type { ProTimelines, TimelineParticipant } from "./proTimelines";
+import { proTimelineSchema, type ProTimelines, type TimelineParticipant } from "./proTimelines";
 import { testFindItem, testItems, testProGame, testRegistry } from "./testing";
 
 const registry = testRegistry();
@@ -131,13 +131,14 @@ describe("summarizeProBuilds with timelines", () => {
   const kaisa = (
     side: "blue" | "red",
     shopping: Pick<TimelineParticipant, "purchases" | "sales">,
-  ) => ({
-    participants: [
-      // Another player on the same side, to show the pro is found by champion.
-      { side, index: 0, champion: "Malphite", purchases: [buy("3031", min(1))], sales: [] },
-      { side, index: 3, champion: "Kaisa", ...shopping },
-    ],
-  });
+  ) =>
+    proTimelineSchema.parse({
+      participants: [
+        // Another player on the same side, to show the pro is found by champion.
+        { side, index: 0, champion: "Malphite", purchases: [buy("3031", min(1))], sales: [] },
+        { side, index: 3, champion: "Kaisa", ...shopping },
+      ],
+    });
   const timelines: ProTimelines = {
     g1: kaisa("blue", {
       purchases: [

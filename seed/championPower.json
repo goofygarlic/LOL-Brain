@@ -1,0 +1,1559 @@
+[
+  {
+    "id": "power-001",
+    "champion": "Aatrox",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 5,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-002",
+    "champion": "Ahri",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-003",
+    "champion": "Akali",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-004",
+    "champion": "Akshan",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-005",
+    "champion": "Alistar",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-006",
+    "champion": "Ambessa",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 5,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-007",
+    "champion": "Amumu",
+    "lanePriority": 2,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-008",
+    "champion": "Anivia",
+    "lanePriority": 3,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-009",
+    "champion": "Annie",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-010",
+    "champion": "Aphelios",
+    "lanePriority": 2,
+    "early": 3,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-011",
+    "champion": "Ashe",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-012",
+    "champion": "Aurelion Sol",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 3,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-013",
+    "champion": "Aurora",
+    "lanePriority": 4,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-014",
+    "champion": "Azir",
+    "lanePriority": 3,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-015",
+    "champion": "Bard",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-016",
+    "champion": "Bel'Veth",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-017",
+    "champion": "Blitzcrank",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 3,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-018",
+    "champion": "Brand",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-019",
+    "champion": "Braum",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-020",
+    "champion": "Briar",
+    "lanePriority": 3,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-021",
+    "champion": "Caitlyn",
+    "lanePriority": 5,
+    "early": 5,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-022",
+    "champion": "Camille",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-023",
+    "champion": "Cassiopeia",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-024",
+    "champion": "Cho'Gath",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-025",
+    "champion": "Corki",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-026",
+    "champion": "Darius",
+    "lanePriority": 4,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-027",
+    "champion": "Diana",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 5,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-028",
+    "champion": "Dr. Mundo",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-029",
+    "champion": "Draven",
+    "lanePriority": 5,
+    "early": 5,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-030",
+    "champion": "Ekko",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-031",
+    "champion": "Elise",
+    "lanePriority": 4,
+    "early": 5,
+    "mid": 3,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-032",
+    "champion": "Evelynn",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 5,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-033",
+    "champion": "Ezreal",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-034",
+    "champion": "Fiddlesticks",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-035",
+    "champion": "Fiora",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-036",
+    "champion": "Fizz",
+    "lanePriority": 2,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-037",
+    "champion": "Galio",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-038",
+    "champion": "Gangplank",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-039",
+    "champion": "Garen",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-040",
+    "champion": "Gnar",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-041",
+    "champion": "Gragas",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-042",
+    "champion": "Graves",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-043",
+    "champion": "Gwen",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-044",
+    "champion": "Hecarim",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 5,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-045",
+    "champion": "Heimerdinger",
+    "lanePriority": 5,
+    "early": 5,
+    "mid": 3,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-046",
+    "champion": "Hwei",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-047",
+    "champion": "Illaoi",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-048",
+    "champion": "Irelia",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-049",
+    "champion": "Ivern",
+    "lanePriority": 2,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-050",
+    "champion": "Janna",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 3,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-051",
+    "champion": "Jarvan IV",
+    "lanePriority": 4,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-052",
+    "champion": "Jax",
+    "lanePriority": 2,
+    "early": 3,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-053",
+    "champion": "Jayce",
+    "lanePriority": 5,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-054",
+    "champion": "Jhin",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-055",
+    "champion": "Jinx",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-056",
+    "champion": "K'Sante",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-057",
+    "champion": "Kai'Sa",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-058",
+    "champion": "Kalista",
+    "lanePriority": 5,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-059",
+    "champion": "Karma",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 3,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-060",
+    "champion": "Karthus",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-061",
+    "champion": "Kassadin",
+    "lanePriority": 1,
+    "early": 1,
+    "mid": 3,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-062",
+    "champion": "Katarina",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-063",
+    "champion": "Kayle",
+    "lanePriority": 1,
+    "early": 1,
+    "mid": 3,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-064",
+    "champion": "Kayn",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-065",
+    "champion": "Kennen",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-066",
+    "champion": "Kha'Zix",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 5,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-067",
+    "champion": "Kindred",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-068",
+    "champion": "Kled",
+    "lanePriority": 4,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-069",
+    "champion": "Kog'Maw",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 3,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-070",
+    "champion": "LeBlanc",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-071",
+    "champion": "Lee Sin",
+    "lanePriority": 4,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-072",
+    "champion": "Leona",
+    "lanePriority": 4,
+    "early": 5,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-073",
+    "champion": "Lillia",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-074",
+    "champion": "Lissandra",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-075",
+    "champion": "Locke",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-076",
+    "champion": "Lucian",
+    "lanePriority": 5,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-077",
+    "champion": "Lulu",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-078",
+    "champion": "Lux",
+    "lanePriority": 4,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-079",
+    "champion": "Malphite",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-080",
+    "champion": "Malzahar",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-081",
+    "champion": "Maokai",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-082",
+    "champion": "Master Yi",
+    "lanePriority": 1,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-083",
+    "champion": "Mel",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-084",
+    "champion": "Milio",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 3,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-085",
+    "champion": "Miss Fortune",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-086",
+    "champion": "Mordekaiser",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-087",
+    "champion": "Morgana",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 3,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-088",
+    "champion": "Naafiri",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-089",
+    "champion": "Nami",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-090",
+    "champion": "Nasus",
+    "lanePriority": 1,
+    "early": 1,
+    "mid": 3,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-091",
+    "champion": "Nautilus",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-092",
+    "champion": "Neeko",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-093",
+    "champion": "Nidalee",
+    "lanePriority": 4,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-094",
+    "champion": "Nilah",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-095",
+    "champion": "Nocturne",
+    "lanePriority": 2,
+    "early": 3,
+    "mid": 5,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-096",
+    "champion": "Nunu & Willump",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-097",
+    "champion": "Olaf",
+    "lanePriority": 3,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-098",
+    "champion": "Orianna",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-099",
+    "champion": "Ornn",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-100",
+    "champion": "Pantheon",
+    "lanePriority": 5,
+    "early": 5,
+    "mid": 3,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-101",
+    "champion": "Poppy",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-102",
+    "champion": "Pyke",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-103",
+    "champion": "Qiyana",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-104",
+    "champion": "Quinn",
+    "lanePriority": 5,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-105",
+    "champion": "Rakan",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-106",
+    "champion": "Rammus",
+    "lanePriority": 2,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-107",
+    "champion": "Rek'Sai",
+    "lanePriority": 4,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-108",
+    "champion": "Rell",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-109",
+    "champion": "Renata Glasc",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-110",
+    "champion": "Renekton",
+    "lanePriority": 5,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-111",
+    "champion": "Rengar",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 5,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-112",
+    "champion": "Riven",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-113",
+    "champion": "Rumble",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 5,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-114",
+    "champion": "Ryze",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-115",
+    "champion": "Samira",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-116",
+    "champion": "Sejuani",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-117",
+    "champion": "Senna",
+    "lanePriority": 2,
+    "early": 3,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-118",
+    "champion": "Seraphine",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-119",
+    "champion": "Sett",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-120",
+    "champion": "Shaco",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-121",
+    "champion": "Shen",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-122",
+    "champion": "Shyvana",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-123",
+    "champion": "Singed",
+    "lanePriority": 2,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-124",
+    "champion": "Sion",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-125",
+    "champion": "Sivir",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-126",
+    "champion": "Skarner",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-127",
+    "champion": "Smolder",
+    "lanePriority": 1,
+    "early": 1,
+    "mid": 3,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-128",
+    "champion": "Sona",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 3,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-129",
+    "champion": "Soraka",
+    "lanePriority": 2,
+    "early": 3,
+    "mid": 3,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-130",
+    "champion": "Swain",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-131",
+    "champion": "Sylas",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-132",
+    "champion": "Syndra",
+    "lanePriority": 4,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-133",
+    "champion": "Tahm Kench",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-134",
+    "champion": "Taliyah",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-135",
+    "champion": "Talon",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 5,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-136",
+    "champion": "Taric",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-137",
+    "champion": "Teemo",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 3,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-138",
+    "champion": "Thresh",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-139",
+    "champion": "Tristana",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-140",
+    "champion": "Trundle",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-141",
+    "champion": "Tryndamere",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-142",
+    "champion": "Twisted Fate",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 5,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-143",
+    "champion": "Twitch",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-144",
+    "champion": "Udyr",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-145",
+    "champion": "Urgot",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-146",
+    "champion": "Varus",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-147",
+    "champion": "Vayne",
+    "lanePriority": 1,
+    "early": 2,
+    "mid": 3,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-148",
+    "champion": "Veigar",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-149",
+    "champion": "Vel'Koz",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-150",
+    "champion": "Vex",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-151",
+    "champion": "Vi",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-152",
+    "champion": "Viego",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-153",
+    "champion": "Viktor",
+    "lanePriority": 3,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-154",
+    "champion": "Vladimir",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-155",
+    "champion": "Volibear",
+    "lanePriority": 4,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-156",
+    "champion": "Warwick",
+    "lanePriority": 3,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-157",
+    "champion": "Wukong",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-158",
+    "champion": "Xayah",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-159",
+    "champion": "Xerath",
+    "lanePriority": 4,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-160",
+    "champion": "Xin Zhao",
+    "lanePriority": 4,
+    "early": 5,
+    "mid": 4,
+    "late": 2,
+    "notes": ""
+  },
+  {
+    "id": "power-161",
+    "champion": "Yasuo",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-162",
+    "champion": "Yone",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-163",
+    "champion": "Yorick",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-164",
+    "champion": "Yunara",
+    "lanePriority": 2,
+    "early": 3,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-165",
+    "champion": "Yuumi",
+    "lanePriority": 1,
+    "early": 1,
+    "mid": 3,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-166",
+    "champion": "Zaahen",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-167",
+    "champion": "Zac",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-168",
+    "champion": "Zed",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-169",
+    "champion": "Zeri",
+    "lanePriority": 2,
+    "early": 2,
+    "mid": 4,
+    "late": 5,
+    "notes": ""
+  },
+  {
+    "id": "power-170",
+    "champion": "Ziggs",
+    "lanePriority": 4,
+    "early": 3,
+    "mid": 4,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-171",
+    "champion": "Zilean",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 3,
+    "late": 4,
+    "notes": ""
+  },
+  {
+    "id": "power-172",
+    "champion": "Zoe",
+    "lanePriority": 3,
+    "early": 3,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  },
+  {
+    "id": "power-173",
+    "champion": "Zyra",
+    "lanePriority": 4,
+    "early": 4,
+    "mid": 4,
+    "late": 3,
+    "notes": ""
+  }
+]

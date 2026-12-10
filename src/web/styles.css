@@ -1308,3 +1308,141 @@ code {
 .pro-comps-table thead th:first-child {
   text-align: left;
 }
+
+/* Champion power: 1-5 scores shaded from weak (red) to strong (green). */
+.score-1 {
+  --score: #c4453f;
+}
+.score-2 {
+  --score: #c9793a;
+}
+.score-3 {
+  --score: #8a8f98;
+}
+.score-4 {
+  --score: #5d9e4f;
+}
+.score-5 {
+  --score: #2f9a5a;
+}
+
+.score-cell {
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--score) 28%, transparent);
+}
+
+/* Lane power: both laners' scores either side of the lane icon. */
+.lane-power {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.lane-power-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lane-power-row {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.lane-power-row:last-child {
+  border-bottom: none;
+}
+
+.lane-power-scores {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.score-side {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.82rem;
+}
+
+.score-side.blue {
+  justify-content: flex-end;
+}
+
+.score-side.red {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.score-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.score-chips {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.score-chip {
+  min-width: 26px;
+  padding: 1px 3px;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: color-mix(in srgb, var(--score) 35%, transparent);
+  border-radius: 4px;
+}
+
+.score-missing {
+  font-size: 0.75rem;
+}
+
+.lane-callouts {
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--warning);
+  text-align: center;
+}
+
+.team-curves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.team-curve {
+  padding-left: 8px;
+  border-left: 3px solid var(--blue-side);
+  font-size: 0.82rem;
+}
+
+.team-curve.red {
+  border-left-color: var(--red-side);
+}
+
+.team-curve-values {
+  display: flex;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.team-curve-values .peak {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.gold-ahead {
+  color: var(--ok);
+}
+
+.gold-behind {
+  color: var(--red-side);
+}

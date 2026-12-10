@@ -1,4 +1,4 @@
-import { participantsFromRiotData } from "./riotGameData";
+import { timelineFromRiotData } from "./riotGameData";
 
 const participants = Array.from({ length: 10 }, (_, i) => ({
   participantId: i + 1,
@@ -19,15 +19,18 @@ const frames = [
   {
     timestamp: 60_000,
     events: [{ type: "ITEM_SOLD", participantId: 4, itemId: 1055, timestamp: 900_000 }],
+    participantFrames: { "4": { totalGold: 900 }, "9": { totalGold: 700, level: 2 } },
   },
 ];
 
-describe("participantsFromRiotData", () => {
+describe("timelineFromRiotData", () => {
   it.each([
     ["flat", { participants }, { frames }],
     ["wrapped in info", { info: { participants } }, { info: { frames } }],
-  ])("reads purchases and sales per player (%s)", (_, stats, timeline) => {
-    const result = participantsFromRiotData(stats, timeline);
+  ])("reads purchases, sales and gold per player (%s)", (_, stats, timeline) => {
+    const { format, durationMs, participants: result } = timelineFromRiotData(stats, timeline);
+    expect(format).toBe(2);
+    expect(durationMs).toBe(60_000);
     expect(result).toHaveLength(10);
     expect(result[3]).toEqual({
       side: "blue",
@@ -35,15 +38,17 @@ describe("participantsFromRiotData", () => {
       champion: "Kaisa",
       purchases: [{ itemId: "1055", at: 2_000 }],
       sales: [{ itemId: "1055", at: 900_000 }],
+      goldByMinute: [0, 900],
     });
     expect(result[8]).toMatchObject({
       side: "red",
       index: 3,
       purchases: [{ itemId: "1083", at: 2_500 }],
+      goldByMinute: [0, 700],
     });
   });
 
   it("rejects data in an unknown shape", () => {
-    expect(() => participantsFromRiotData({ players: [] }, { frames })).toThrow();
+    expect(() => timelineFromRiotData({ players: [] }, { frames })).toThrow();
   });
 });

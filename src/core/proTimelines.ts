@@ -3,11 +3,20 @@ import { MAP_SIDES } from "./matchup";
 
 /**
  * Item purchases and sales from Riot's game timelines, which Leaguepedia
- * keeps for pro games. Only those are stored: a full timeline is over a
- * megabyte, the shopping of one game is a few kilobytes.
+ * keeps for pro games, plus each player's gold minute by minute and the game
+ * length. Only those are stored: a full timeline is over a megabyte, what we
+ * keep of one game is a few kilobytes.
  *
- * A game's timeline never changes, so each one is downloaded once and kept.
+ * A game's timeline never changes, so each one is downloaded once and kept,
+ * unless the app starts keeping more of it (see PRO_TIMELINE_FORMAT).
  */
+
+/**
+ * What the app keeps from each timeline. Raise it when a new field is read
+ * from Riot's data, and the next sync downloads older timelines once more.
+ * 1: purchases and sales. 2: adds gold per minute and game length.
+ */
+export const PRO_TIMELINE_FORMAT = 2;
 
 /** One item bought or sold. */
 export const purchaseSchema = z.object({
@@ -26,9 +35,15 @@ export const timelineParticipantSchema = z.object({
   purchases: z.array(purchaseSchema),
   /** Items sold back to the shop, e.g. a starter item or Cull late in lane. */
   sales: z.array(purchaseSchema).default([]),
+  /** Total gold earned at each minute: goldByMinute[15] is gold at 15:00. Empty before format 2. */
+  goldByMinute: z.array(z.number()).default([]),
 });
 
 export const proTimelineSchema = z.object({
+  /** Timelines saved before formats were recorded are format 1. */
+  format: z.number().int().default(1),
+  /** Game length in milliseconds, from the last timeline frame. 0 when unknown. */
+  durationMs: z.number().default(0),
   participants: z.array(timelineParticipantSchema),
 });
 
@@ -41,6 +56,11 @@ export type Purchase = z.infer<typeof purchaseSchema>;
 export type TimelineParticipant = z.infer<typeof timelineParticipantSchema>;
 export type ProTimeline = z.infer<typeof proTimelineSchema>;
 export type ProTimelines = Record<string, ProTimeline>;
+
+/** True when a saved timeline has everything this version of the app reads. */
+export function isTimelineCurrent(timeline: ProTimeline | undefined): boolean {
+  return timeline !== undefined && timeline.format >= PRO_TIMELINE_FORMAT;
+}
 
 /** The timeline events that matter for purchases. Riot sends many more kinds. */
 export type ItemEvent =

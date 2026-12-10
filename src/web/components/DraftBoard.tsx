@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
+  type ChampionPower,
   boardFromMatchup,
   championKey,
   clearSlot,
@@ -29,6 +30,7 @@ import type { GameData } from "../gameData";
 import { ChampionGrid } from "./ChampionGrid";
 import { CompGapsPanel } from "./CompGapsPanel";
 import { Icon } from "./Icon";
+import { LanePowerPanel } from "./LanePowerPanel";
 import { RoleIcon } from "./RoleIcon";
 
 interface Props {
@@ -36,6 +38,7 @@ interface Props {
   onChange: (matchup: Matchup) => void;
   gameData: GameData;
   compTargets: readonly CompTarget[];
+  championPower: readonly ChampionPower[];
   proPicks: ProPickCounts;
 }
 
@@ -49,7 +52,14 @@ const BOT_SLOTS = [3, 4];
  * Both teams around a champion pool. Click a champion, then a slot, to place
  * it. Click two placed champions to swap them. Right-click a slot to clear it.
  */
-export function DraftBoard({ matchup, onChange, gameData, compTargets, proPicks }: Props) {
+export function DraftBoard({
+  matchup,
+  onChange,
+  gameData,
+  compTargets,
+  championPower,
+  proPicks,
+}: Props) {
   const [selection, setSelection] = useState<Selection>();
   const board = useMemo(() => boardFromMatchup(matchup), [matchup]);
 
@@ -154,6 +164,8 @@ export function DraftBoard({ matchup, onChange, gameData, compTargets, proPicks 
               setSelection(undefined);
             }}
           />
+
+          <LanePowerPanel board={board} mySide={matchup.side} championPower={championPower} />
         </div>
 
         {teamColumn("red")}

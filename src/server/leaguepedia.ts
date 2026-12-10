@@ -8,7 +8,7 @@ import {
   type ProTimelines,
   POSITIONS,
 } from "../core";
-import { participantsFromRiotData } from "./riotGameData";
+import { timelineFromRiotData } from "./riotGameData";
 
 /**
  * Reads pro games from Leaguepedia (lol.fandom.com), the community wiki that
@@ -210,9 +210,7 @@ export class Leaguepedia {
         const timeline = pages.get(game.timelinePage);
         try {
           if (stats === undefined || timeline === undefined) throw new Error("page missing");
-          found[game.id] = {
-            participants: participantsFromRiotData(JSON.parse(stats), JSON.parse(timeline)),
-          };
+          found[game.id] = timelineFromRiotData(JSON.parse(stats), JSON.parse(timeline));
         } catch (error) {
           this.#log(`No build order for ${game.id}: ${(error as Error).message}`);
           missing.push(game.id);

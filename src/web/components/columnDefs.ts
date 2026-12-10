@@ -69,6 +69,16 @@ function baseColumn(spec: ColumnSpec): ColDef<Row> {
         valueParser: (p: ValueParserParams<Row>) => parseNumber(spec.field, p.newValue),
         width: 110,
       };
+    case "score":
+      // Shaded like a heat map, so strong and weak phases stand out down a column.
+      return {
+        ...col,
+        cellDataType: "number",
+        valueParser: (p: ValueParserParams<Row>) => parseScore(p.newValue),
+        cellClass: (p) => `score-cell score-${String(p.value)}`,
+        headerTooltip: "1 (weak) to 5 (strong)",
+        width: 120,
+      };
     case "boolean":
       return { ...col, cellDataType: "boolean", width: 70 };
     case "champion":
@@ -149,4 +159,11 @@ function parseNumber(field: string, raw: unknown): number | null {
   // A comp target can ask for at most a full team of five.
   if (field === "min") return Math.min(5, Math.max(0, whole));
   return whole;
+}
+
+/** A 1-5 score. Anything outside the scale is pulled back onto it; blanks reset to an even 3. */
+export function parseScore(raw: unknown): number {
+  const n = Number(typeof raw === "string" ? raw.trim() : raw);
+  if (raw === "" || raw === null || raw === undefined || Number.isNaN(n)) return 3;
+  return Math.min(5, Math.max(1, Math.round(n)));
 }

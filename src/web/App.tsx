@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { StaticData } from "../core";
 import { api } from "./api";
+import { ChampionPowerScreen } from "./components/ChampionPowerScreen";
 import { CompTargetsScreen } from "./components/CompTargetsScreen";
 import { MatchupScreen } from "./components/MatchupScreen";
 import { ProBuildsScreen } from "./components/ProBuildsScreen";
@@ -17,6 +18,7 @@ const TABS = [
   { id: "matchupNotes", label: "Matchup notes" },
   { id: "compTargets", label: "Comp targets" },
   { id: "championTags", label: "Champion tags" },
+  { id: "championPower", label: "Champion power" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -38,6 +40,7 @@ export function App() {
     buildRules: useTable("buildRules"),
     matchupNotes: useTable("matchupNotes"),
     compTargets: useTable("compTargets"),
+    championPower: useTable("championPower"),
   };
 
   useEffect(() => {
@@ -61,7 +64,9 @@ export function App() {
   );
 
   // One case per table keeps each editor's row type exact.
-  const renderEditor = (table: Exclude<TabId, "matchup" | "proBuilds" | "compTargets">) => {
+  const renderEditor = (
+    table: Exclude<TabId, "matchup" | "proBuilds" | "compTargets" | "championPower">,
+  ) => {
     if (!gameData) return null;
     const common = { gameData, itemSetNames };
     switch (table) {
@@ -107,6 +112,7 @@ export function App() {
             buildRules={tables.buildRules.rows}
             matchupNotes={tables.matchupNotes.rows}
             compTargets={tables.compTargets.rows}
+            championPower={tables.championPower.rows}
           />
         )}
         {gameData && tab === "proBuilds" && (
@@ -119,8 +125,12 @@ export function App() {
         {gameData && tab === "compTargets" && (
           <CompTargetsScreen handle={tables.compTargets} gameData={gameData} />
         )}
+        {gameData && tab === "championPower" && (
+          <ChampionPowerScreen handle={tables.championPower} gameData={gameData} />
+        )}
         {gameData &&
           tab !== "matchup" &&
+          tab !== "championPower" &&
           tab !== "proBuilds" &&
           tab !== "compTargets" &&
           renderEditor(tab)}

@@ -1,6 +1,7 @@
 import { copyFile, mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { TABLES, type TableName, type TableRows } from "../core";
+import { z } from "zod";
+import { applySeedUpdate, type SeedUpdate, TABLES, type TableName, type TableRows } from "../core";
 import { readIfExists, writeJsonAtomic } from "./jsonFile";
 
 /**
@@ -27,6 +28,43 @@ export class TableStore {
     return valid;
   }
 
+  /**
+   * Runs each seed update that has not run against this data folder yet, and
+   * records it in seedUpdates.json so it never runs twice. Returns the ids run.
+   */
+  async applySeedUpdates(updates: readonly SeedUpdate[]): Promise<string[]> {
+    if (!this.seedDir) return [];
+    const logFile = path.join(this.dataDir, "seedUpdates.json");
+    const log = await readIfExists(logFile);
+    const applied = new Set(
+      log === undefined ? [] : seedUpdateLogSchema.parse(JSON.parse(log)).applied,
+    );
+    const pending = updates.filter((u) => !applied.has(u.id));
+    if (pending.length === 0) return [];
+
+    const seed = {
+      championTags: await this.#readSeed("championTags"),
+      compTargets: await this.#readSeed("compTargets"),
+    };
+    let tables = {
+      championTags: await this.read("championTags"),
+      compTargets: await this.read("compTargets"),
+    };
+    for (const update of pending) {
+      tables = applySeedUpdate(update, tables, seed);
+      applied.add(update.id);
+    }
+    await this.write("championTags", tables.championTags);
+    await this.write("compTargets", tables.compTargets);
+    await writeJsonAtomic(logFile, { applied: [...applied] });
+    return pending.map((u) => u.id);
+  }
+
+  async #readSeed<T extends TableName>(table: T): Promise<TableRows[T]> {
+    const file = this.seedDir && (await readIfExists(path.join(this.seedDir, `${table}.json`)));
+    return (file ? TABLES[table].parse(JSON.parse(file)) : []) as TableRows[T];
+  }
+
   #fileFor(table: TableName): string {
     return path.join(this.dataDir, `${table}.json`);
   }
@@ -44,3 +82,5 @@ export class TableStore {
     return readFile(target, "utf8");
   }
 }
+
+const seedUpdateLogSchema = z.object({ applied: z.array(z.string()) });

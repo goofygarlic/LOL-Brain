@@ -1,6 +1,13 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { championKey, isDamageTag, TABLE_NAMES, TABLES, tryParseCondition } from "./index";
+import {
+  championKey,
+  isDamageTag,
+  SEED_UPDATES,
+  TABLE_NAMES,
+  TABLES,
+  tryParseCondition,
+} from "./index";
 
 /** Guards the example data shipped in seed/: it must always load and its rules must parse. */
 describe("seed data", () => {
@@ -24,6 +31,18 @@ describe("seed data", () => {
       .filter((row) => row.tags.filter(isDamageTag).length !== 1)
       .map((row) => row.champion);
     expect(wrong).toEqual([]);
+  });
+
+  it("has every comp target and champion that seed updates name", () => {
+    const targetIds = TABLES.compTargets.parse(load("compTargets")).map((t) => t.id);
+    const champions = TABLES.championTags
+      .parse(load("championTags"))
+      .map((row) => championKey(row.champion));
+    for (const update of SEED_UPDATES) {
+      expect(targetIds).toEqual(expect.arrayContaining([...(update.compTargets ?? [])]));
+      const named = (update.tags ?? []).flatMap((step) => step.champions ?? []).map(championKey);
+      expect(champions).toEqual(expect.arrayContaining(named));
+    }
   });
 
   it("has only valid rule conditions", () => {

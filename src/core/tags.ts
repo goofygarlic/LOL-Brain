@@ -4,6 +4,11 @@
  * Manual tags are set by you in the Champion tags table. Range tags are
  * derived automatically from each champion's attack range in Data Dragon.
  *
+ * Burst and Consistent describe how damage lands: all at once (Syndra) or
+ * steadily over a fight (Caitlyn). Most champions have one or neither; a few
+ * with two builds, such as Kai'Sa and Varus, have both. Peel marks champions
+ * who keep a carry alive against divers (Janna, Braum, Lulu).
+ *
  * Damage tags record which stat a champion builds: `ap`, `ad`, or `hybrid`
  * for champions such as Kai'Sa who can build either way. Each champion gets
  * exactly one of the three.
@@ -18,7 +23,9 @@ export const MANUAL_TAGS = [
   "engage",
   "healing",
   "shielding",
+  "peel",
   "burst",
+  "consistent",
   ...DAMAGE_TAGS,
 ] as const;
 
@@ -40,7 +47,9 @@ export const TAG_LABELS: Record<CompTag, string> = {
   engage: "Engage",
   healing: "Healing",
   shielding: "Shielding",
+  peel: "Peel",
   burst: "Burst damage",
+  consistent: "Consistent damage",
   ap: "AP",
   ad: "AD",
   hybrid: "Hybrid",

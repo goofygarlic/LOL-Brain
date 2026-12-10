@@ -7,6 +7,7 @@ import { createApi } from "./app";
 import { DataDragon } from "./dataDragon";
 import { Leaguepedia } from "./leaguepedia";
 import { ProGameStore, ProTimelineStore } from "./proGameStore";
+import { SEED_UPDATES } from "../core";
 import { TableStore } from "./tableStore";
 
 const root = process.cwd();
@@ -14,11 +15,15 @@ const port = Number(process.env.PORT ?? 5174);
 const dataDir = path.resolve(process.env.LOL_BRAIN_DATA_DIR ?? path.join(root, "data"));
 const distDir = path.join(root, "dist");
 
+const store = new TableStore(dataDir, path.join(root, "seed"));
+const seedUpdates = await store.applySeedUpdates(SEED_UPDATES);
+if (seedUpdates.length > 0) console.log(`Seed updates applied: ${seedUpdates.join(", ")}`);
+
 const app = new Hono();
 app.route(
   "/api",
   createApi({
-    store: new TableStore(dataDir, path.join(root, "seed")),
+    store,
     dataDragon: new DataDragon(path.join(dataDir, "ddragon")),
     proGames: new ProGameStore(path.join(dataDir, "proGames.json")),
     proTimelines: new ProTimelineStore(path.join(dataDir, "proTimelines.json")),

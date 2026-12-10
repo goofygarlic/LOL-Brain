@@ -38,5 +38,13 @@
     "tags": ["ad", "hybrid"],
     "min": 1,
     "notes": ""
+  },
+  {
+    "id": "target-006",
+    "enabled": true,
+    "name": "Consistent damage",
+    "tags": ["consistent"],
+    "min": 1,
+    "notes": "Damage that keeps landing through a long fight, not only one combo."
   }
 ]

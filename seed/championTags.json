@@ -2,7 +2,7 @@
   {
     "id": "tag-001",
     "champion": "Aatrox",
-    "tags": ["heavy_cc", "engage", "healing", "ad"],
+    "tags": ["heavy_cc", "engage", "healing", "consistent", "ad"],
     "notes": ""
   },
   {
@@ -26,7 +26,7 @@
   {
     "id": "tag-005",
     "champion": "Alistar",
-    "tags": ["tank", "heavy_cc", "engage", "ap"],
+    "tags": ["tank", "heavy_cc", "engage", "peel", "ap"],
     "notes": ""
   },
   {
@@ -44,7 +44,7 @@
   {
     "id": "tag-008",
     "champion": "Anivia",
-    "tags": ["heavy_cc", "poke", "ap"],
+    "tags": ["heavy_cc", "poke", "peel", "consistent", "ap"],
     "notes": ""
   },
   {
@@ -56,19 +56,19 @@
   {
     "id": "tag-010",
     "champion": "Aphelios",
-    "tags": ["ad"],
+    "tags": ["consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-011",
     "champion": "Ashe",
-    "tags": ["heavy_cc", "ad"],
+    "tags": ["heavy_cc", "consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-012",
     "champion": "Aurelion Sol",
-    "tags": ["poke", "ap"],
+    "tags": ["poke", "consistent", "ap"],
     "notes": ""
   },
   {
@@ -80,19 +80,19 @@
   {
     "id": "tag-014",
     "champion": "Azir",
-    "tags": ["poke", "engage", "ap"],
+    "tags": ["poke", "engage", "consistent", "ap"],
     "notes": ""
   },
   {
     "id": "tag-015",
     "champion": "Bard",
-    "tags": ["heavy_cc", "ap"],
+    "tags": ["heavy_cc", "peel", "ap"],
     "notes": ""
   },
   {
     "id": "tag-016",
     "champion": "Bel'Veth",
-    "tags": ["healing", "ad"],
+    "tags": ["healing", "consistent", "ad"],
     "notes": ""
   },
   {
@@ -104,25 +104,25 @@
   {
     "id": "tag-018",
     "champion": "Brand",
-    "tags": ["poke", "burst", "ap"],
+    "tags": ["poke", "burst", "consistent", "ap"],
     "notes": ""
   },
   {
     "id": "tag-019",
     "champion": "Braum",
-    "tags": ["tank", "heavy_cc", "ap"],
+    "tags": ["tank", "heavy_cc", "peel", "ap"],
     "notes": ""
   },
   {
     "id": "tag-020",
     "champion": "Briar",
-    "tags": ["engage", "healing", "ad"],
+    "tags": ["engage", "healing", "consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-021",
     "champion": "Caitlyn",
-    "tags": ["poke", "ad"],
+    "tags": ["poke", "consistent", "ad"],
     "notes": ""
   },
   {
@@ -134,7 +134,7 @@
   {
     "id": "tag-023",
     "champion": "Cassiopeia",
-    "tags": ["heavy_cc", "ap"],
+    "tags": ["heavy_cc", "consistent", "ap"],
     "notes": ""
   },
   {
@@ -146,13 +146,13 @@
   {
     "id": "tag-025",
     "champion": "Corki",
-    "tags": ["poke", "ad"],
+    "tags": ["poke", "consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-026",
     "champion": "Darius",
-    "tags": ["healing", "ad"],
+    "tags": ["healing", "consistent", "ad"],
     "notes": ""
   },
   {
@@ -170,7 +170,7 @@
   {
     "id": "tag-029",
     "champion": "Draven",
-    "tags": ["burst", "ad"],
+    "tags": ["burst", "consistent", "ad"],
     "notes": ""
   },
   {
@@ -194,7 +194,7 @@
   {
     "id": "tag-033",
     "champion": "Ezreal",
-    "tags": ["poke", "hybrid"],
+    "tags": ["poke", "consistent", "hybrid"],
     "notes": "Usually AD; AP Ezreal is a real option."
   },
   {
@@ -206,7 +206,7 @@
   {
     "id": "tag-035",
     "champion": "Fiora",
-    "tags": ["healing", "ad"],
+    "tags": ["healing", "consistent", "ad"],
     "notes": ""
   },
   {
@@ -218,7 +218,7 @@
   {
     "id": "tag-037",
     "champion": "Galio",
-    "tags": ["tank", "heavy_cc", "engage", "ap"],
+    "tags": ["tank", "heavy_cc", "engage", "peel", "ap"],
     "notes": ""
   },
   {
@@ -242,7 +242,7 @@
   {
     "id": "tag-041",
     "champion": "Gragas",
-    "tags": ["heavy_cc", "engage", "ap"],
+    "tags": ["heavy_cc", "engage", "peel", "ap"],
     "notes": ""
   },
   {
@@ -254,7 +254,7 @@
   {
     "id": "tag-043",
     "champion": "Gwen",
-    "tags": ["healing", "ap"],
+    "tags": ["healing", "consistent", "ap"],
     "notes": ""
   },
   {
@@ -266,7 +266,7 @@
   {
     "id": "tag-045",
     "champion": "Heimerdinger",
-    "tags": ["heavy_cc", "poke", "ap"],
+    "tags": ["heavy_cc", "poke", "consistent", "ap"],
     "notes": ""
   },
   {
@@ -278,25 +278,25 @@
   {
     "id": "tag-047",
     "champion": "Illaoi",
-    "tags": ["healing", "ad"],
+    "tags": ["healing", "consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-048",
     "champion": "Irelia",
-    "tags": ["engage", "healing", "ad"],
+    "tags": ["engage", "healing", "consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-049",
     "champion": "Ivern",
-    "tags": ["shielding", "ap"],
+    "tags": ["shielding", "peel", "ap"],
     "notes": ""
   },
   {
     "id": "tag-050",
     "champion": "Janna",
-    "tags": ["heavy_cc", "shielding", "ap"],
+    "tags": ["heavy_cc", "shielding", "peel", "ap"],
     "notes": ""
   },
   {
@@ -308,7 +308,7 @@
   {
     "id": "tag-052",
     "champion": "Jax",
-    "tags": ["engage", "hybrid"],
+    "tags": ["engage", "consistent", "hybrid"],
     "notes": "Builds AD and AP hybrid items; deals mixed damage."
   },
   {
@@ -320,43 +320,43 @@
   {
     "id": "tag-054",
     "champion": "Jhin",
-    "tags": ["poke", "burst", "ad"],
+    "tags": ["poke", "burst", "consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-055",
     "champion": "Jinx",
-    "tags": ["ad"],
+    "tags": ["consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-056",
     "champion": "K'Sante",
-    "tags": ["tank", "heavy_cc", "engage", "ad"],
+    "tags": ["tank", "heavy_cc", "engage", "peel", "ad"],
     "notes": ""
   },
   {
     "id": "tag-057",
     "champion": "Kai'Sa",
-    "tags": ["burst", "hybrid"],
+    "tags": ["burst", "consistent", "hybrid"],
     "notes": "Builds AD (on-hit/crit) or AP."
   },
   {
     "id": "tag-058",
     "champion": "Kalista",
-    "tags": ["ad"],
+    "tags": ["consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-059",
     "champion": "Karma",
-    "tags": ["poke", "shielding", "ap"],
+    "tags": ["poke", "shielding", "peel", "ap"],
     "notes": ""
   },
   {
     "id": "tag-060",
     "champion": "Karthus",
-    "tags": ["burst", "ap"],
+    "tags": ["burst", "consistent", "ap"],
     "notes": ""
   },
   {
@@ -374,7 +374,7 @@
   {
     "id": "tag-063",
     "champion": "Kayle",
-    "tags": ["hybrid"],
+    "tags": ["consistent", "hybrid"],
     "notes": "Builds AP with on-hit; deals mixed damage."
   },
   {
@@ -398,7 +398,7 @@
   {
     "id": "tag-067",
     "champion": "Kindred",
-    "tags": ["ad"],
+    "tags": ["consistent", "ad"],
     "notes": ""
   },
   {
@@ -410,7 +410,7 @@
   {
     "id": "tag-069",
     "champion": "Kog'Maw",
-    "tags": ["poke", "hybrid"],
+    "tags": ["poke", "consistent", "hybrid"],
     "notes": "Builds AD on-hit or full AP."
   },
   {
@@ -434,13 +434,13 @@
   {
     "id": "tag-073",
     "champion": "Lillia",
-    "tags": ["heavy_cc", "ap"],
+    "tags": ["heavy_cc", "consistent", "ap"],
     "notes": ""
   },
   {
     "id": "tag-074",
     "champion": "Lissandra",
-    "tags": ["heavy_cc", "engage", "ap"],
+    "tags": ["heavy_cc", "engage", "peel", "ap"],
     "notes": ""
   },
   {
@@ -452,19 +452,19 @@
   {
     "id": "tag-076",
     "champion": "Lucian",
-    "tags": ["burst", "ad"],
+    "tags": ["burst", "consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-077",
     "champion": "Lulu",
-    "tags": ["shielding", "ap"],
+    "tags": ["shielding", "peel", "ap"],
     "notes": ""
   },
   {
     "id": "tag-078",
     "champion": "Lux",
-    "tags": ["heavy_cc", "poke", "shielding", "burst", "ap"],
+    "tags": ["heavy_cc", "poke", "shielding", "peel", "burst", "ap"],
     "notes": ""
   },
   {
@@ -476,19 +476,19 @@
   {
     "id": "tag-080",
     "champion": "Malzahar",
-    "tags": ["heavy_cc", "ap"],
+    "tags": ["heavy_cc", "consistent", "ap"],
     "notes": ""
   },
   {
     "id": "tag-081",
     "champion": "Maokai",
-    "tags": ["tank", "heavy_cc", "engage", "ap"],
+    "tags": ["tank", "heavy_cc", "engage", "peel", "ap"],
     "notes": ""
   },
   {
     "id": "tag-082",
     "champion": "Master Yi",
-    "tags": ["healing", "ad"],
+    "tags": ["healing", "consistent", "ad"],
     "notes": ""
   },
   {
@@ -500,25 +500,25 @@
   {
     "id": "tag-084",
     "champion": "Milio",
-    "tags": ["healing", "shielding", "ap"],
+    "tags": ["healing", "shielding", "peel", "ap"],
     "notes": ""
   },
   {
     "id": "tag-085",
     "champion": "Miss Fortune",
-    "tags": ["poke", "burst", "ad"],
+    "tags": ["poke", "burst", "consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-086",
     "champion": "Mordekaiser",
-    "tags": ["healing", "ap"],
+    "tags": ["healing", "consistent", "ap"],
     "notes": ""
   },
   {
     "id": "tag-087",
     "champion": "Morgana",
-    "tags": ["heavy_cc", "shielding", "ap"],
+    "tags": ["heavy_cc", "shielding", "peel", "ap"],
     "notes": ""
   },
   {
@@ -530,13 +530,13 @@
   {
     "id": "tag-089",
     "champion": "Nami",
-    "tags": ["heavy_cc", "poke", "healing", "ap"],
+    "tags": ["heavy_cc", "poke", "healing", "peel", "ap"],
     "notes": ""
   },
   {
     "id": "tag-090",
     "champion": "Nasus",
-    "tags": ["tank", "ad"],
+    "tags": ["tank", "consistent", "ad"],
     "notes": ""
   },
   {
@@ -560,7 +560,7 @@
   {
     "id": "tag-094",
     "champion": "Nilah",
-    "tags": ["engage", "healing", "ad"],
+    "tags": ["engage", "healing", "consistent", "ad"],
     "notes": ""
   },
   {
@@ -578,13 +578,13 @@
   {
     "id": "tag-097",
     "champion": "Olaf",
-    "tags": ["healing", "ad"],
+    "tags": ["healing", "consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-098",
     "champion": "Orianna",
-    "tags": ["heavy_cc", "poke", "shielding", "ap"],
+    "tags": ["heavy_cc", "poke", "shielding", "peel", "ap"],
     "notes": ""
   },
   {
@@ -602,7 +602,7 @@
   {
     "id": "tag-101",
     "champion": "Poppy",
-    "tags": ["tank", "heavy_cc", "ad"],
+    "tags": ["tank", "heavy_cc", "peel", "ad"],
     "notes": ""
   },
   {
@@ -620,13 +620,13 @@
   {
     "id": "tag-104",
     "champion": "Quinn",
-    "tags": ["ad"],
+    "tags": ["consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-105",
     "champion": "Rakan",
-    "tags": ["heavy_cc", "engage", "shielding", "ap"],
+    "tags": ["heavy_cc", "engage", "shielding", "peel", "ap"],
     "notes": ""
   },
   {
@@ -650,7 +650,7 @@
   {
     "id": "tag-109",
     "champion": "Renata Glasc",
-    "tags": ["heavy_cc", "shielding", "ap"],
+    "tags": ["heavy_cc", "shielding", "peel", "ap"],
     "notes": ""
   },
   {
@@ -674,19 +674,19 @@
   {
     "id": "tag-113",
     "champion": "Rumble",
-    "tags": ["ap"],
+    "tags": ["consistent", "ap"],
     "notes": ""
   },
   {
     "id": "tag-114",
     "champion": "Ryze",
-    "tags": ["ap"],
+    "tags": ["consistent", "ap"],
     "notes": ""
   },
   {
     "id": "tag-115",
     "champion": "Samira",
-    "tags": ["engage", "burst", "ad"],
+    "tags": ["engage", "burst", "consistent", "ad"],
     "notes": ""
   },
   {
@@ -698,13 +698,13 @@
   {
     "id": "tag-117",
     "champion": "Senna",
-    "tags": ["poke", "healing", "shielding", "ad"],
+    "tags": ["poke", "healing", "shielding", "consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-118",
     "champion": "Seraphine",
-    "tags": ["heavy_cc", "poke", "healing", "shielding", "ap"],
+    "tags": ["heavy_cc", "poke", "healing", "shielding", "peel", "ap"],
     "notes": ""
   },
   {
@@ -722,19 +722,19 @@
   {
     "id": "tag-121",
     "champion": "Shen",
-    "tags": ["tank", "engage", "shielding", "ap"],
+    "tags": ["tank", "engage", "shielding", "peel", "ap"],
     "notes": ""
   },
   {
     "id": "tag-122",
     "champion": "Shyvana",
-    "tags": ["engage", "hybrid"],
+    "tags": ["engage", "consistent", "hybrid"],
     "notes": "Builds AD on-hit or AP burst."
   },
   {
     "id": "tag-123",
     "champion": "Singed",
-    "tags": ["tank", "ap"],
+    "tags": ["tank", "consistent", "ap"],
     "notes": ""
   },
   {
@@ -746,7 +746,7 @@
   {
     "id": "tag-125",
     "champion": "Sivir",
-    "tags": ["ad"],
+    "tags": ["consistent", "ad"],
     "notes": ""
   },
   {
@@ -758,25 +758,25 @@
   {
     "id": "tag-127",
     "champion": "Smolder",
-    "tags": ["ad"],
+    "tags": ["consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-128",
     "champion": "Sona",
-    "tags": ["healing", "shielding", "ap"],
+    "tags": ["healing", "shielding", "peel", "ap"],
     "notes": ""
   },
   {
     "id": "tag-129",
     "champion": "Soraka",
-    "tags": ["healing", "ap"],
+    "tags": ["healing", "peel", "ap"],
     "notes": ""
   },
   {
     "id": "tag-130",
     "champion": "Swain",
-    "tags": ["heavy_cc", "healing", "ap"],
+    "tags": ["heavy_cc", "healing", "consistent", "ap"],
     "notes": ""
   },
   {
@@ -794,7 +794,7 @@
   {
     "id": "tag-133",
     "champion": "Tahm Kench",
-    "tags": ["tank", "heavy_cc", "ap"],
+    "tags": ["tank", "heavy_cc", "peel", "ap"],
     "notes": ""
   },
   {
@@ -812,37 +812,37 @@
   {
     "id": "tag-136",
     "champion": "Taric",
-    "tags": ["tank", "heavy_cc", "healing", "shielding", "ap"],
+    "tags": ["tank", "heavy_cc", "healing", "shielding", "peel", "ap"],
     "notes": ""
   },
   {
     "id": "tag-137",
     "champion": "Teemo",
-    "tags": ["ap"],
+    "tags": ["consistent", "ap"],
     "notes": ""
   },
   {
     "id": "tag-138",
     "champion": "Thresh",
-    "tags": ["heavy_cc", "engage", "shielding", "ap"],
+    "tags": ["heavy_cc", "engage", "shielding", "peel", "ap"],
     "notes": ""
   },
   {
     "id": "tag-139",
     "champion": "Tristana",
-    "tags": ["burst", "ad"],
+    "tags": ["burst", "consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-140",
     "champion": "Trundle",
-    "tags": ["healing", "ad"],
+    "tags": ["healing", "consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-141",
     "champion": "Tryndamere",
-    "tags": ["ad"],
+    "tags": ["consistent", "ad"],
     "notes": ""
   },
   {
@@ -854,13 +854,13 @@
   {
     "id": "tag-143",
     "champion": "Twitch",
-    "tags": ["hybrid"],
+    "tags": ["consistent", "hybrid"],
     "notes": "Builds AD crit or AP."
   },
   {
     "id": "tag-144",
     "champion": "Udyr",
-    "tags": ["engage", "hybrid"],
+    "tags": ["engage", "consistent", "hybrid"],
     "notes": "Builds AD or AP depending on stance."
   },
   {
@@ -872,13 +872,13 @@
   {
     "id": "tag-146",
     "champion": "Varus",
-    "tags": ["heavy_cc", "poke", "hybrid"],
+    "tags": ["heavy_cc", "poke", "burst", "consistent", "hybrid"],
     "notes": "Builds AD lethality/on-hit or AP."
   },
   {
     "id": "tag-147",
     "champion": "Vayne",
-    "tags": ["ad"],
+    "tags": ["consistent", "ad"],
     "notes": ""
   },
   {
@@ -896,7 +896,7 @@
   {
     "id": "tag-150",
     "champion": "Vex",
-    "tags": ["heavy_cc", "burst", "ap"],
+    "tags": ["heavy_cc", "peel", "burst", "ap"],
     "notes": ""
   },
   {
@@ -908,19 +908,19 @@
   {
     "id": "tag-152",
     "champion": "Viego",
-    "tags": ["assassin", "healing", "ad"],
+    "tags": ["assassin", "healing", "consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-153",
     "champion": "Viktor",
-    "tags": ["poke", "burst", "ap"],
+    "tags": ["poke", "burst", "consistent", "ap"],
     "notes": ""
   },
   {
     "id": "tag-154",
     "champion": "Vladimir",
-    "tags": ["healing", "burst", "ap"],
+    "tags": ["healing", "burst", "consistent", "ap"],
     "notes": ""
   },
   {
@@ -932,7 +932,7 @@
   {
     "id": "tag-156",
     "champion": "Warwick",
-    "tags": ["heavy_cc", "engage", "healing", "ad"],
+    "tags": ["heavy_cc", "engage", "healing", "consistent", "ad"],
     "notes": ""
   },
   {
@@ -944,7 +944,7 @@
   {
     "id": "tag-158",
     "champion": "Xayah",
-    "tags": ["ad"],
+    "tags": ["consistent", "ad"],
     "notes": ""
   },
   {
@@ -956,13 +956,13 @@
   {
     "id": "tag-160",
     "champion": "Xin Zhao",
-    "tags": ["engage", "ad"],
+    "tags": ["engage", "consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-161",
     "champion": "Yasuo",
-    "tags": ["heavy_cc", "ad"],
+    "tags": ["heavy_cc", "consistent", "ad"],
     "notes": ""
   },
   {
@@ -974,19 +974,19 @@
   {
     "id": "tag-163",
     "champion": "Yorick",
-    "tags": ["ad"],
+    "tags": ["consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-164",
     "champion": "Yunara",
-    "tags": ["ad"],
+    "tags": ["consistent", "ad"],
     "notes": ""
   },
   {
     "id": "tag-165",
     "champion": "Yuumi",
-    "tags": ["healing", "ap"],
+    "tags": ["healing", "peel", "ap"],
     "notes": ""
   },
   {
@@ -1010,7 +1010,7 @@
   {
     "id": "tag-169",
     "champion": "Zeri",
-    "tags": ["ad"],
+    "tags": ["consistent", "ad"],
     "notes": ""
   },
   {
@@ -1022,7 +1022,7 @@
   {
     "id": "tag-171",
     "champion": "Zilean",
-    "tags": ["ap"],
+    "tags": ["peel", "ap"],
     "notes": ""
   },
   {
@@ -1034,7 +1034,7 @@
   {
     "id": "tag-173",
     "champion": "Zyra",
-    "tags": ["heavy_cc", "poke", "ap"],
+    "tags": ["heavy_cc", "poke", "consistent", "ap"],
     "notes": ""
   }
 ]

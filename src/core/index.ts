@@ -14,4 +14,5 @@ export * from "./proGames";
 export * from "./proTimelines";
 export * from "./rules";
 export * from "./schema";
+export * from "./seedUpdates";
 export * from "./tags";

@@ -45,6 +45,18 @@ describe("seed data", () => {
     }
   });
 
+  it("scores every tagged champion's power exactly once", () => {
+    const tagged = TABLES.championTags
+      .parse(load("championTags"))
+      .map((row) => championKey(row.champion))
+      .sort();
+    const scored = TABLES.championPower
+      .parse(load("championPower"))
+      .map((row) => championKey(row.champion))
+      .sort();
+    expect(scored).toEqual(tagged);
+  });
+
   it("has only valid rule conditions", () => {
     for (const rule of TABLES.buildRules.parse(load("buildRules"))) {
       expect(tryParseCondition(rule.condition)).toMatchObject({ ok: true });

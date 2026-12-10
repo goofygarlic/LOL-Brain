@@ -80,11 +80,33 @@ export const compTargetSchema = z.object({
   notes: text,
 });
 
+/** A 1-5 score, 1 weak and 5 strong. New rows start at an even 3. */
+const score = z.number().int().min(1).max(5).default(3);
+
+/**
+ * How strong a champion is in lane and at each point of the game. Used to
+ * read lane matchups on the draft board, e.g. Kayle (early 1) into Darius (early 5).
+ */
+export const championPowerSchema = z.object({
+  id,
+  champion: text,
+  /** Can push the wave and move first: to river, to dragon, to a skirmish. */
+  lanePriority: score,
+  /** Levels 1-6, up to about 14 minutes. */
+  early: score,
+  /** About 14 to 25 minutes: first objectives and grouped fights. */
+  mid: score,
+  /** 25 minutes on, full build. */
+  late: score,
+  notes: text,
+});
+
 export type ChampionTagRow = z.infer<typeof championTagRowSchema>;
 export type ItemSet = z.infer<typeof itemSetSchema>;
 export type BuildRule = z.infer<typeof buildRuleSchema>;
 export type MatchupNote = z.infer<typeof matchupNoteSchema>;
 export type CompTarget = z.infer<typeof compTargetSchema>;
+export type ChampionPower = z.infer<typeof championPowerSchema>;
 
 /** Registry of every editable table. Adding a table starts here. */
 export const TABLES = {
@@ -93,6 +115,7 @@ export const TABLES = {
   buildRules: z.array(buildRuleSchema),
   matchupNotes: z.array(matchupNoteSchema),
   compTargets: z.array(compTargetSchema),
+  championPower: z.array(championPowerSchema),
 } as const;
 
 export type TableName = keyof typeof TABLES;

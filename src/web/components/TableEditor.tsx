@@ -1,5 +1,6 @@
 import {
   type CellEditRequestEvent,
+  type ColDef,
   colorSchemeDarkBlue,
   type GridApi,
   type GridReadyEvent,
@@ -13,12 +14,15 @@ import type { TableHandle } from "../hooks/useTable";
 import { buildColumnDefs, type Row } from "./columnDefs";
 
 const gridTheme = themeQuartz.withPart(colorSchemeDarkBlue);
+const NO_COLUMNS: readonly ColDef<Row>[] = [];
 
 interface Props<T extends TableName> {
   table: T;
   handle: TableHandle<T>;
   gameData: GameData;
   itemSetNames: readonly string[];
+  /** Read-only columns computed elsewhere (e.g. pro stats), shown after the table's own. */
+  extraColumns?: readonly ColDef<Row>[];
 }
 
 /**
@@ -34,6 +38,7 @@ export function TableEditor<T extends TableName>({
   handle,
   gameData,
   itemSetNames,
+  extraColumns = NO_COLUMNS,
 }: Props<T>) {
   const gridApi = useRef<GridApi<Row>>(undefined);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -47,8 +52,11 @@ export function TableEditor<T extends TableName>({
   };
 
   const columnDefs = useMemo(
-    () => buildColumnDefs(table, { gameData, itemSetNames }),
-    [table, gameData, itemSetNames],
+    () => [
+      ...buildColumnDefs(table, { gameData, itemSetNames }),
+      ...extraColumns.map((col) => ({ ...col, editable: false })),
+    ],
+    [table, gameData, itemSetNames, extraColumns],
   );
 
   const onCellEditRequest = (event: CellEditRequestEvent<Row>) => {

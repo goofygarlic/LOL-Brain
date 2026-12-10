@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { ZodError } from "zod";
-import { DEFAULT_PRO_EVENTS, isTableName, nextProSyncAt } from "../core";
+import { DEFAULT_PRO_EVENTS, isTableName, isTimelineCurrent, nextProSyncAt } from "../core";
 import type { DataDragon } from "./dataDragon";
 import type { Leaguepedia } from "./leaguepedia";
 import type { ProGameStore, ProTimelineStore } from "./proGameStore";
@@ -84,10 +84,11 @@ export function createApi({
       const { snapshot, skippedGames } = await leaguepedia.sync(DEFAULT_PRO_EVENTS, now());
       await proGames.write(snapshot);
 
-      // Timelines never change, so only games without a saved one are downloaded.
+      // Timelines never change, so only games without a current one are downloaded:
+      // new games, and games saved before the app kept as much of each timeline.
       const saved = await proTimelines.read();
       const { missing } = await leaguepedia.timelines(
-        snapshot.games.filter((g) => !Object.hasOwn(saved, g.id)),
+        snapshot.games.filter((g) => !isTimelineCurrent(saved[g.id])),
         (batch) => proTimelines.add(batch),
       );
       return c.json({ snapshot, skippedGames, missingBuildOrders: missing });

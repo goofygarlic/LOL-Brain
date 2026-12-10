@@ -2,11 +2,13 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { createApi } from "./app";
-import type { ProSnapshot, StaticData } from "../core";
+import { PRO_TIMELINE_FORMAT, type ProSnapshot, type StaticData } from "../core";
 import { testProGame } from "../core/testing";
 import type { Leaguepedia } from "./leaguepedia";
 import { ProGameStore, ProTimelineStore } from "./proGameStore";
 import { TableStore } from "./tableStore";
+
+const emptyTimeline = { format: PRO_TIMELINE_FORMAT, durationMs: 0, participants: [] };
 
 const staticData: StaticData = { version: "1.0.1", champions: [], items: [] };
 
@@ -35,7 +37,7 @@ describe("API", () => {
     clock = new Date("2026-12-09T00:00:00.000Z"); // the moment the test snapshot was synced
     sync = () => Promise.resolve({ snapshot, skippedGames: [] });
     timelines = async (games, onBatch) => {
-      const found = Object.fromEntries(games.map((g) => [g.id, { participants: [] }]));
+      const found = Object.fromEntries(games.map((g) => [g.id, emptyTimeline]));
       await onBatch?.(found);
       return { timelines: found, missing: [] };
     };
@@ -153,13 +155,28 @@ describe("API", () => {
         return inner(games, onBatch);
       };
       await api.request("/pro/sync", { method: "POST" });
-      expect(await (await api.request("/pro/timelines")).json()).toEqual({
-        g1: { participants: [] },
-      });
+      expect(await (await api.request("/pro/timelines")).json()).toEqual({ g1: emptyTimeline });
 
       clock = new Date("2026-12-09T00:01:00.000Z");
       await api.request("/pro/sync", { method: "POST" });
       expect(asked).toEqual([["g1"], []]);
+    });
+
+    it("downloads a timeline again once when it was saved in an older format", async () => {
+      // A timeline from before gold per minute was kept: no format recorded.
+      await writeFile(
+        path.join(dataDir, "proTimelines.json"),
+        JSON.stringify({ timelines: { g1: { participants: [] } } }),
+      );
+      const asked: string[][] = [];
+      const inner = timelines;
+      timelines = (games, onBatch) => {
+        asked.push(games.map((g) => g.id));
+        return inner(games, onBatch);
+      };
+      await api.request("/pro/sync", { method: "POST" });
+      expect(asked).toEqual([["g1"]]);
+      expect(await (await api.request("/pro/timelines")).json()).toEqual({ g1: emptyTimeline });
     });
 
     it("keeps the last good sync when Leaguepedia fails", async () => {
